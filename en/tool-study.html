@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study prompt builder | Great Guide AI</title>
+<meta name="description" content="Pick a study situation, fill in the grade and the problem, and get a prompt that makes AI act as a tutor instead of handing over the answer. Free; everything is generated in your browser.">
+<meta property="og:title" content="Study prompt builder | Great Guide AI">
+<meta property="og:description" content="Pick a study situation, fill in the grade and the problem, and get a prompt that makes AI act as a tutor instead of handing over the answer. Free; everything is generated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-tool-study">
+<header class="top"><div class="wrap">
+<a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../tool-study.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../en/courses.html">Courses</a><a href="../en/tools.html" aria-current="page">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>Study prompt builder</h1><p class="sub">Swap “just give me the answer” for “be my tutor”. Pick a situation, fill in the blanks, copy, and paste into the AI you use.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">Step 1  Pick a situation</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="stuck" aria-selected="true">Stuck on homework</button><button type="button" class="tab" role="tab" data-scene="quiz" aria-selected="false">Finished a lesson: have AI quiz me</button><button type="button" class="tab" role="tab" data-scene="teach" aria-selected="false">Finished a lesson: I explain it to AI</button><button type="button" class="tab" role="tab" data-scene="essay" aria-selected="false">My essay draft is written</button></div>
+<p class="rule"><b>Rule</b><span id="st-rule"></span></p>
+<h2 class="stephead">Step 2  Fill in the details</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">Grade<input id="st-grade" type="text" placeholder="For example: 9th grade" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">Build the prompt</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">Step 3  Copy the prompt and paste it into your AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">Fill in the details above and the prompt will appear here.</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="Copied" disabled>Copy the prompt</button></div>
+<p class="formnote" style="margin-top:14px">Everything is generated in your browser. Nothing is uploaded anywhere.</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "stuck", "name": "Stuck on homework", "rule": "AI stays closed until your own attempt is written on scratch paper.", "fields": [["problem", "The problem", "Paste the problem here", "textarea", true], ["attempt", "My own attempt", "Write how far you got, or where you got stuck", "textarea", true]], "tpl": "I am a {grade} student working on this problem: {problem}. Here is how far I got by myself: {attempt}. Please act as my tutor. Do not give me the answer or the full solution. Each time, ask me only one guiding question or give me only a small hint for the next step, so that I work out the answer myself. When I have solved it, ask me to explain the principle in my own words, and then check whether I really understand."}, {"id": "quiz", "name": "Finished a lesson: have AI quiz me", "rule": "Answer with the book closed. The question you cannot answer marks what you have not actually learned.", "fields": [["chapter", "The chapter or topic just covered", "For example: the quadratic formula", "input", true]], "tpl": "I am a {grade} student and I have just finished learning {chapter}. Please write five short-answer or fill-in questions on this material to test me, with no answers yet. I will answer with the book closed. After I have answered all of them, grade them one by one and tell me which points I have not mastered."}, {"id": "teach", "name": "Finished a lesson: I explain it to AI", "rule": "Explain it in your own words. Do not read from the textbook.", "fields": [["chapter", "The chapter or worked example just covered", "For example: Newton's second law, textbook example 3", "input", true]], "tpl": "I am a {grade} student and I have just finished learning {chapter}. Please play a classmate who has not understood this concept yet. I will explain it to you step by step in my own words. Find the weak spots: point out any step I did not explain clearly and ask me why. Once I have explained it clearly, give me three short-answer questions on this topic that require real thinking (no answers yet), and grade them after I have answered with the book closed."}, {"id": "essay", "name": "My essay draft is written", "rule": "The first word and the first full draft must be written by you.", "fields": [["draft", "The draft I wrote", "Paste your draft here", "textarea", true], ["rubric", "The teacher's rubric", "Paste the grading rubric here", "textarea", true]], "confirm": "I wrote this draft myself", "tpl": "I am a {grade} student. Here is the essay draft I wrote myself:\n{draft}\n\nHere is my teacher's grading rubric:\n{rubric}\n\nPlease check the draft against the rubric and pick out the three weakest problems in its claims, evidence, or logical connections. Guide me toward fixing them by asking questions, and do not rewrite a single sentence for me."}], "need": "Please fill in: ", "grade": "Grade"}</script>
+</div></section>
+<section class="section tint"><div class="wrap"><h2>Three things to watch while using it</h2><ol class="steps prose"><li>AI can invent facts and citations with a straight face. After an explanation, check it against the textbook.</li><li>After a few rounds, AI sometimes forgets the instruction not to give answers and lets one slip. When that happens, remind it, or paste the prompt again.</li><li>The last step is without AI: close the laptop and do the problem, or test yourself, on your own.</li></ol><p class="formnote" style="margin-top:22px">The method behind these four prompts comes from the article <a href="../en/articles/how-to-learn-with-ai.html">How Should Students Learn with AI?</a></p></div></section>
+<section class="band"><div class="wrap"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns"><a class="btn btn-primary" href="../en/book.html">Book a call</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../en/courses.html">Courses</a><a href="../en/tools.html">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

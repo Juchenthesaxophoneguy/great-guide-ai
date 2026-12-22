@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI Is Not Responsible For: The Limits of AI at Work | Great Guide AI</title>
+<meta name="description" content="Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.">
+<meta property="og:title" content="What AI Is Not Responsible For: The Limits of AI at Work | Great Guide AI">
+<meta property="og:description" content="Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Great Guide AI">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What AI Is Not Responsible For: The Limits of AI at Work", "description": "Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.", "inLanguage": "en", "author": {"@type": "Person", "name": "Juchen Wang", "alternateName": "王钜辰"}, "publisher": {"@type": "Organization", "name": "Great Guide AI"}}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-article">
+<header class="top"><div class="wrap">
+<a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../../articles/what-ai-is-not-responsible-for.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html" aria-current="page">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<article class="article"><div class="wrap">
+<p class="crumb"><a href="../../en/articles.html">Articles</a> / <a href="../../en/articles.html#work">AI at work and its limits</a></p>
+<h1>What AI Is Not Responsible For: The Limits of AI at Work</h1>
+<p class="byline">Juchen Wang · 7 min read</p>
+<p class="deck">Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.</p>
+<div class="body">
+<p>A while ago I built a piece of software. My background has nothing to do with computer science. I had taken a few programming classes before, and had forgotten nearly all of it. The software is meant to help students deal with restlessness and stay focused during deep work. It does three things: when the camera detects that a student's attention has drifted, it speaks up and starts a voice interaction; it is connected to a large model, so it first reads the student's current mood and then decides how to open; and when a study session ends, it produces a full report on the study and the focus.</p>
+<p>Along the way I had to deploy a server, design the interface, write front-end and back-end code, and design the database structure. Every one of these normally needs a professional engineer. When I decided to do it, I was a complete beginner and did not know that. All I knew was to describe my idea to my agent in as much detail as I could and let it take me through one step at a time.</p>
+<p>Some operations the agent had no permission to perform, so I had to do them by hand, and the screens it pointed me to were completely unfamiliar. At first I had to send it screenshots. Later it simply wrote the program, and I only had to start it in the terminal, read the prompts, and paste in what was needed. In the whole process I really did only three things: say clearly what I wanted, confirm whether what it made met my expectations, and have it help me correct the way I described the goal. After building this software, I sincerely believe:</p>
+<blockquote>
+<p>The productivity lever that lets a 13- or 15-year-old start a company really has arrived.</p>
+</blockquote>
+<h2>What is an agent?</h2>
+<p>Before going further, I want to make the concept clear. Doubao and DeepSeek, as most people use them now, are conversational AI: you ask one thing and it answers one thing. An agent is something you give a goal to. It can break the goal into steps, look things up, do the work, and bring it back for you to check. Bill Gates has watched the way people interact with personal computers change for fifty years. At the end of 2023 he gave a definition along these lines: software that responds to natural language and completes many different tasks based on what it knows about the user is an agent. Looking back today, that is coming true piece by piece.</p>
+<p>The key difference from conversational AI is how much of the execution a person takes part in. Conversational AI gives you a suggestion, and a person has to turn that suggestion into a concrete action. An agent is able to complete the action itself. So the previous essay, <a href="../../en/articles/what-ai-does-not-know.html">What AI Does Not Know: The Limits of AI in Daily Life</a>, discussed whether what it says can be trusted. This one discusses which jobs can be let go, why things still go wrong after you hand them over, and which things are best not released entirely.</p>
+<h2>Which jobs can be handed over</h2>
+<p>I use four criteria. One, it has a process: the job can be written as steps and follows much the same path each time. Two, it is digital from end to end: the materials are all on the computer, as documents, spreadsheets, emails, and web pages, with no physical objects and no meetings in person. Three, the result is easy to check: right and wrong are visible at a glance, or there is a clear format. Four, there are references: enough good work of the same kind exists online for it to consult and imitate.</p>
+<p>Today's agents can do nearly any job that meets all four: turning a meeting recording into minutes, turning a chat log into a follow-up list, pulling a pile of material into a weekly report; cleaning, merging, and summarizing spreadsheets, and sorting and filing invoices; watching a set of news sites and compiling a weekly briefing; reading dozens of PDFs and extracting the key points on one question; designing the structure of a piece of software.</p>
+<h2>Why does it go wrong?</h2>
+<p>In my experience, working with an agent is essentially a matter of breaking in.</p>
+<p>The first version it hands back is always only a baseline: it takes whatever references it can collect as the basic standard for done. Adjustments after that are of two kinds. Some you make by hand, such as private company information that should not be given to it, which you fill in yourself. Some come through communication: layout, style, wording. Say it clearly and it changes them.</p>
+<p>The most important step in breaking in is not letting the results go to waste. For highly repetitive tasks, settle the requirements you arrived at into fixed rules. In agent terminology these are called skills, and the next time the same task comes in, the agent calls on the skill. Break it in once, and every later run is saved the trouble.</p>
+<p>Only with enough information will it stay on course in understanding and executing. In the end, it does not know what you did not say.</p>
+<h2>Do not assume it remembers</h2>
+<p>Another easy way to get burned is to overestimate its memory. AI's memory is not unlimited, and you cannot assume it remembers what you discussed last week. You need to know how long and how much the tool you use can remember. For information that is important and will be used repeatedly, have it saved to long-term memory, or write it straight into the fixed rules.</p>
+<p>Andrej Karpathy is a co-founder of OpenAI and former director of AI at Tesla, widely regarded as one of the people best at explaining the technology. In a widely shared talk in 2025 he offered an analogy: a large model is like a new kind of computer, where the model itself is the processor and the context window is the memory. Memory is limited and gets cleared, and you have to decide what to load into it.</p>
+<blockquote>
+<p>Working with people, rapport comes with time. Working with an agent, rapport comes from what you deliberately store.</p>
+</blockquote>
+<h2>Which jobs should not be handed over entirely</h2>
+<p>Having covered what can be handed over, here is what cannot be handed over entirely. I mark out three areas.</p>
+<p><strong>Creative work.</strong> AI can lay thirty directions in front of you. It does that faster than anyone and without attachment. But choosing one, and deciding what it becomes, has to be you. AI diverges; people converge.</p>
+<p><strong>Human feeling.</strong> Expression that needs feeling cannot be outsourced. A holiday greeting to a long-time client, a letter of apology, a word of recognition to an employee: once the other person sees that AI wrote it, it hurts more than writing nothing. Between friends this is even more true.</p>
+<p><strong>Taste.</strong> In things judged by feel, such as music, AI always falls a little short. Everything it knows about a song comes from reviews and tags online. As the previous essay said, a great deal of reality has never been recorded as data, and feeling is the clearest example.</p>
+<blockquote>
+<p>It has read every word written about a song, but it has no ears.</p>
+</blockquote>
+<h2>How to hand work over safely: start with what can be undone</h2>
+<p>Last, how to hand work over. My method is to sort by reversibility.</p>
+<p>An email draft that has not been sent can be wrong at no cost: delete it and start again. An email that has been sent, a payment that has been made, a commitment given to a client cannot be taken back. So the order should be: hand over the reversible first, drafts, sorting, analysis, internal documents, and let the agent run freely. Once that goes smoothly, release authority a little at a time. For irreversible actions such as sending, paying, and making outside commitments, always keep a human gate.</p>
+<p>Ethan Mollick, a professor at Wharton, is among the first scholars to study systematically how people and AI work together. He calls the ideal division of labor the centaur: the boundary between person and AI is clear, the legwork goes to AI, direction and decisions stay with the person, and at the end of any irreversible action a person must stand guard.</p>
+<p>One psychological caution as well. The more fluent and polished AI's work looks, the more easily people give up questioning without noticing. Researchers call this automation bias. The moment it performs best is exactly when to stay most alert.</p>
+<p>Put together, an agent is much like a brilliant, tireless intern who picks things up extremely fast, and who is on the first day of the job. You would not have a first-day intern send a formal email to a client. Treat the agent the same way.</p>
+<p>A word about ourselves. Everything above we learned by running into it. A large share of the repetitive work in our company now goes to agents: the weekly industry briefing, document organization, layout of materials. But every plan that reaches a family has been read word by word, and signed off, by a person.</p>
+<p>Our team has been rooted in Boston for nearly ten years, works long-term with scholars from Harvard, MIT, Stanford, and other leading universities, and has made three things its own standard:</p>
+<p><strong>Research done on site.</strong> Students enter a lab in person in the summer to do research there, and continue online after returning home.</p>
+<p><strong>A full paper cycle.</strong> From choosing the topic through the research to publication, students take part in the complete cycle of a paper.</p>
+<p><strong>A top research environment and top people.</strong> World-class labs and researchers, which is where a taste for science at the frontier is formed.</p>
+<p>If you are planning a path for your child, you are welcome to <a href="../../en/book.html">book a one-on-one consultation</a>.</p>
+<p><strong>Judgment can be outsourced. Consequences cannot.</strong></p>
+<p>Back to where this essay lands.</p>
+<blockquote>
+<p>Judgment can be outsourced to AI. Consequences cannot.</p>
+</blockquote>
+<p>When the agent has finished the work, the name on the document is still yours, the person who meets the client is still you, and whoever receives that email knows only you.</p>
+<p>Think a little further ahead. By the time our children enter the workplace, the ability to do repetitive work by hand will most likely be worth little. Their first job may well be managing the work of agents. What will be valuable then is the ability to break a task down clearly, set the standard precisely, and sign for the result. That is what we discussed earlier in <a href="../../en/articles/ownership.html">Core Abilities for the AI Era: Ownership, the Line Between People and Tools</a>.</p>
+<p>The opening line bears repeating: the productivity lever has arrived. How much it can move depends on the person holding it.</p>
+<p><a href="../../en/articles/what-ai-does-not-know.html">What AI Does Not Know: The Limits of AI in Daily Life</a> and this essay have now covered what AI can know and what AI can do. The most practical question left is how to get started.</p>
+</div>
+
+<div class="endcta"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="../../en/book.html">Book a call</a></div></div>
+<div class="readnext"><h2>Keep reading</h2><ul class="alist"><li><a href="../../en/articles/what-ai-does-not-know.html"><h3>What AI Does Not Know: The Limits of AI in Daily Life</h3><span class="min">8 min read</span><p>An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.</p></a></li><li><a href="../../en/articles/big-company-disease-and-ai.html"><h3>Big-Company Disease Is Holding Back AI&#x27;s Gains</h3><span class="min">6 min read</span><p>McKinsey&#x27;s survey says 88% of companies are using AI, and only about 6% are seeing it in profits. This essay starts with companies, moves to hiring, then to universities, and ends with children who are still in school.</p></a></li><li><a href="../../en/articles/first-step-automation.html"><h3>The First Step in Handing Work to AI: Learning to Automate</h3><span class="min">6 min read</span><p>Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.</p></a></li></ul></div>
+</div></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

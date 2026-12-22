@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Step in Handing Work to AI: Learning to Automate | Great Guide AI</title>
+<meta name="description" content="Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.">
+<meta property="og:title" content="The First Step in Handing Work to AI: Learning to Automate | Great Guide AI">
+<meta property="og:description" content="Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Great Guide AI">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The First Step in Handing Work to AI: Learning to Automate", "description": "Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.", "inLanguage": "en", "author": {"@type": "Person", "name": "Juchen Wang", "alternateName": "王钜辰"}, "publisher": {"@type": "Organization", "name": "Great Guide AI"}}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-article">
+<header class="top"><div class="wrap">
+<a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../../articles/first-step-automation.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html" aria-current="page">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<article class="article"><div class="wrap">
+<p class="crumb"><a href="../../en/articles.html">Articles</a> / <a href="../../en/articles.html#work">AI at work and its limits</a></p>
+<h1>The First Step in Handing Work to AI: Learning to Automate</h1>
+<p class="byline">Juchen Wang · 6 min read</p>
+<p class="deck">Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.</p>
+<div class="body">
+<p>Since the start of this year I have been deploying AI workflows in my company at full effort, and when it comes to automation there have still been plenty of rough patches.</p>
+<p>For example, I have watched many of my employees do the same thing every Friday afternoon: write the weekly report. Open three or four spreadsheets, copy out this week's numbers one by one, compare them with last week, write a few lines of explanation, and send it to me. The weekly report is only one example. Organizing orders, tallying sales data, and following up with clients all involve similar repetitive work.</p>
+<p>Quite a few of them already use AI to help write the report. But the next Friday they still have to reopen the spreadsheets, copy the data, and tell AI all over again what to do. They have handed one step to AI, and <strong>the whole job still has to be pushed along by hand</strong>.</p>
+<blockquote>
+<p>Getting something done once with AI, and having it run by itself again and again, are two different things. The second is the automation this essay is about.</p>
+</blockquote>
+<h2>1. First get clear on the result you actually want</h2>
+<p>Automation is a way of thinking that anyone can learn: <strong>get clear on the result you finally want</strong>, then have a machine or software carry out the process that leads to it. With some of today's AI tools you can start trying automation even if you cannot write code.</p>
+<p>The mistake I see most often is <strong>treating the process as the goal</strong>. Filling in a form or sending an email is only one step in a process.</p>
+<p>Apply this to the weekly report. I tell employees that “send out the weekly report every Friday” is only the process. The goal sits one step further on: I read the report in order to know, before Monday's meeting, where things went wrong this week and which matters need my decision.</p>
+<p>The two readings ask different things of “done.” Under the first, handing in a report with all the numbers counts as finished. Under the second, the report has to answer “where did things go wrong” first, and put the few items that affect the business most and most need my decision at the very top.</p>
+<blockquote>
+<p>If you have not worked out why a piece of work is done at all, AI may simply help you do an unnecessary thing faster.</p>
+</blockquote>
+<p>So there is no need to cling to the original process. <strong>Once the goal is set, AI may also find you a less laborious way.</strong></p>
+<h2>2. What I do: which work is worth handing to AI?</h2>
+<p>This section describes my own habit, which is also what I teach employees. Before starting, I have them break the job into four parts. Using the weekly report again:</p>
+<blockquote>
+<p><strong>Trigger:</strong> when the work starts. Every Friday afternoon.</p>
+<p><strong>Input:</strong> what information is needed. The sales sheet, the customer service records, last week's report.</p>
+<p><strong>Processing:</strong> what has to happen in between. Pull the numbers, compare with last week, find the anomalies worth attention, draft the explanation.</p>
+<p><strong>Output:</strong> what is handed over at the end. A draft report for the employee to review, and not a finished product sent straight to me.</p>
+</blockquote>
+<p>Once it is broken down, I have them screen each part against three criteria:</p>
+<blockquote>
+<p><strong>Frequency and time:</strong> how often is this step done, how long does it take each time, and is it done much the same way? For something that takes a few seconds, building automation may not be worth it.</p>
+<p><strong>Cost of error:</strong> what happens if it is done wrong, and can the error be caught in time? If one digit is copied wrong, I may make a wrong decision on it, so after this step is handed over a check must remain.</p>
+<p><strong>Whether a person must sign off:</strong> which parts can AI simply do, and which count only after a person has looked? A week-over-week change with clear rules can be calculated by AI with a spreadsheet tool. For “why did sales drop,” AI can give a first analysis for the employee to verify. “What should next week's priorities be” is a decision that needs a person, and AI only prepares the material.</p>
+</blockquote>
+<p>After this screening, pulling numbers, comparing, finding anomalies, and drafting can all go to AI. The employee checks the key figures, confirms the analysis, adds recommendations, and then sends the report to me.</p>
+<blockquote>
+<p>The final call belongs to the person with the authority to decide.</p>
+</blockquote>
+<p>Not all work is worth automating. If you do not know whether yours can be, copy the passage below and have AI run a first diagnosis. You only need to answer its questions.</p>
+<div class="prompt"><p class="prompt-label">A prompt you can copy</p>
+<p>I want to hand a repetitive piece of work to AI, but I am not yet sure whether it is suited to automation.</p>
+<p>Please do not carry out the task yet. Ask me one question at a time to help me work out:</p>
+<p>1. What this work is ultimately for<br>2. When it needs to start<br>3. Which software I normally use and where the information comes from<br>4. What the processing steps in between are<br>5. What is handed over at the end, and how to tell it was done right<br>6. Which steps are repetitive and time-consuming<br>7. Which steps are costly to get wrong<br>8. Which judgments must be made by a person</p>
+<p>When you have finished asking, put together a first set of automation recommendations for me: which steps are worth automating, which need human review, and which must be decided by a person. Taking my existing tools and permissions into account, tell me which step is best to try first and what conditions are still missing. If this is not worth automating, tell me so directly and say why.</p>
+<p>Where customer privacy or company secrets are involved, do not upload sensitive information directly. Use anonymized or made-up sample data where possible.</p></div>
+<h2>3. How to explain the work to AI</h2>
+<p>What I do is break the job down roughly as above and then talk it through to AI: use voice input, say things as they come to mind, and let AI organize them. Whether you speak or type, cover these six things:</p>
+<blockquote>
+<p>1. The steps you normally take</p>
+<p>2. What you watch for and guard against</p>
+<p>3. The apps and tools you use</p>
+<p>4. How you check that it was done right</p>
+<p>5. Where the needed information comes from, such as email, a messaging app, a specific application or website</p>
+<p>6. Where feedback comes from afterward, such as client reviews or colleagues' comments</p>
+</blockquote>
+<p>When you have finished, do not rush AI into action. Ask it first to restate the goal and the process in simple words, correct it, go back and forth a few times, and only when you are satisfied connect the tools and start.</p>
+<h2>4. Spell out your experience and judgment as well</h2>
+<p>What gets left out most easily when describing a process is the judgment you make without thinking. Which services take longer? Who can do which kind of job? When should extra time be left between two appointments? To you these are common sense. AI does not know them. Sending a confirmation email does not mean the booking is complete: the booking has to be saved correctly in the system, and the client has to receive the confirmation. Tell AI which actions to take, and also what counts as truly done.</p>
+<p>The weekly report is the same. How far does a number have to fall before it is called out separately? Can a week with a promotion be compared directly with an ordinary week? When two sheets disagree, which one governs?</p>
+<p>None of this has to be said in one sitting. Give it a few real examples first, including the times things went wrong, ask how it would handle them, and tell it where it is off. You can also have AI interview you in turn, to draw out the rules of judgment you take for granted and have never said aloud.</p>
+<blockquote>
+<p>At this point you will find that automating with AI is also a test of how well you know your own work: being able to get something done does not mean you really know why you do it that way.</p>
+</blockquote>
+<h2>5. Have AI improve from feedback</h2>
+<p>Once AI is working, it needs to know how it is doing. I think the best way is to let it get the feedback itself, for example by having the AI that handles bookings read the client reviews directly. If an auto repair shop has no tool for recording how long customers wait, AI can help build one. The more relevant business data it can reach, the better placed it is to find problems and improve the process.</p>
+<p>Where is the feedback on a weekly report? In what I replied after reading it, and in which number I pressed on at Monday's meeting.</p>
+<blockquote>
+<p>Leaving these for AI to read is not enough. They have to become rules for the next run.</p>
+</blockquote>
+<p>For example, if I ask about the number of renewing clients two weeks in a row, have AI propose adding it as a fixed item in the report. Once the employee confirms, the new rule applies.</p>
+<h2>6. Have it run automatically at the right time</h2>
+<p>Last comes when it runs. Without an automatic trigger, you still have to tell AI to start every time. Most AI agents have a scheduled-task feature, under one name or another. It can run at a fixed time, such as every Friday afternoon, and some can be triggered by specific events. The triggers and settings differ from one AI to another, so the simplest way is still to ask the AI you use how to set it up in its own system.</p>
+<h2>Last word</h2>
+<p>Think back over your own work. Is there something you have to do every so often, much the same each time, that still needs you to watch over it in person?</p>
+<p>It might be monthly reconciliation, organizing registration information, or sending reminders to clients. It might be something an employee in your company repeats every day.</p>
+<p>If something has come to mind, try the prompt above on it first.</p>
+<p>If after trying you still do not know which tool to use or where to start, or you worry that some step will go wrong once it is handed to AI, you can <a href="../../en/book.html">book a one-on-one consultation</a> with me.</p>
+<p>You do not need to learn any AI tool in advance or know how to program. Just bring one thing from your work that you would rather not do.</p>
+</div>
+
+<div class="endcta"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="../../en/book.html">Book a call</a></div></div>
+<div class="readnext"><h2>Keep reading</h2><ul class="alist"><li><a href="../../en/articles/what-ai-does-not-know.html"><h3>What AI Does Not Know: The Limits of AI in Daily Life</h3><span class="min">8 min read</span><p>An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.</p></a></li><li><a href="../../en/articles/what-ai-is-not-responsible-for.html"><h3>What AI Is Not Responsible For: The Limits of AI at Work</h3><span class="min">7 min read</span><p>Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.</p></a></li><li><a href="../../en/articles/big-company-disease-and-ai.html"><h3>Big-Company Disease Is Holding Back AI&#x27;s Gains</h3><span class="min">6 min read</span><p>McKinsey&#x27;s survey says 88% of companies are using AI, and only about 6% are seeing it in profits. This essay starts with companies, moves to hiring, then to universities, and ends with children who are still in school.</p></a></li></ul></div>
+</div></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

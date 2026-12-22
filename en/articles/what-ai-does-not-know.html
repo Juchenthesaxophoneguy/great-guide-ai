@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI Does Not Know: The Limits of AI in Daily Life | Great Guide AI</title>
+<meta name="description" content="An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.">
+<meta property="og:title" content="What AI Does Not Know: The Limits of AI in Daily Life | Great Guide AI">
+<meta property="og:description" content="An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Great Guide AI">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What AI Does Not Know: The Limits of AI in Daily Life", "description": "An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.", "inLanguage": "en", "author": {"@type": "Person", "name": "Juchen Wang", "alternateName": "王钜辰"}, "publisher": {"@type": "Organization", "name": "Great Guide AI"}}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-article">
+<header class="top"><div class="wrap">
+<a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../../articles/what-ai-does-not-know.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html" aria-current="page">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<article class="article"><div class="wrap">
+<p class="crumb"><a href="../../en/articles.html">Articles</a> / <a href="../../en/articles.html#work">AI at work and its limits</a></p>
+<h1>What AI Does Not Know: The Limits of AI in Daily Life</h1>
+<p class="byline">Juchen Wang · 8 min read</p>
+<p class="deck">An AI answer can be logically tight and carefully worded and still rest on data that does not exist. This essay covers what AI can know, what it cannot, and how to tell before you take an answer as true.</p>
+<div class="body">
+<p>Doubao, DeepSeek, and ChatGPT are now deep in our daily lives. In this essay I want to use a few cases, together with a short account of the built-in flaws that come from how AI is trained, to look at the limits of using AI in its different forms, search and agents.</p>
+<p>A while ago we prepared a customized development plan for a family. In the conversations that followed, the parent used AI to run a market comparison on some of the educational resources in the plan. What AI returned was very complete: price ranges, market positioning, a comparative conclusion, all logically tight and politely worded. The problem was that, as someone who works in this field, I knew the numbers were completely detached from reality. The data AI used for comparison came from the public list prices of standardized programs that can be found online. The people we match students with are leading figures in their fields. They are not short of students and do not recruit on public platforms, so AI had no way to obtain what they charge. It could not get that information, and it did not say “I cannot find this part.” It simply filled the gap with what it could find.</p>
+<p>This made me think again about a question: when AI gives an answer that is complete in structure and tight in logic, how far should we trust it?</p>
+<p>Later I realized this was not only a problem at work. I had met something similar in daily life. I spend a lot of time outdoors and habitually use sunscreen spray. With the one I had been using, my arms and calves still tanned heavily, leaving a strong contrast in skin tone. So when I was choosing a new sunscreen at the supermarket recently, I first asked AI for a recommendation. It gave me the products with the best overall reviews online: highly rated, light, not sticky. Then I added one condition, “it must prevent tanning,” and the recommendation changed completely. It began looking specifically at UVA protection, the Broad Spectrum label, because only sunscreens that meet that standard actually prevent tanning.</p>
+<p>The first round of recommendations was factually sound. But it summarized the opinions of the people who write reviews. Many people here in the United States do not mind tanning. They worry more about sunburn and skin aging, so whether a product prevents tanning is simply outside what those reviews care about. Had I bought from the first round, I would most likely have bought the wrong thing again.</p>
+<blockquote>
+<p>Both cases point to the same question: when does an AI answer deserve trust, and when should we first doubt whether it can actually see the problem?</p>
+</blockquote>
+<p>A distinction first. If AI gets “who is the current U.S. president” wrong, that is an accuracy problem, and models will make it less and less. But if you ask “which renovation crew near my home is reliable, and what will it really cost,” there may simply not be enough real information online to answer. That is a coverage problem. This essay is mainly about the second kind.</p>
+<h2>First, separate the two ways of using AI</h2>
+<p>I divide everyday AI use into two kinds. One is extending what you know: looking things up, explaining concepts, laying out frameworks, making comparisons. The other is execution: writing documents, organizing data, running processes, up to an agent completing a whole chain of actions for you.</p>
+<p>The limits of these two follow entirely different logic. This essay discusses only the first: when AI is used to extend what you know, what can it know and what can it not? The next essay is about the limits of execution.</p>
+<h3>Layer one: the reality AI cannot see at all</h3>
+<p>Many people assume AI is roughly the sum of human knowledge. The real situation is closer to a chain of filters standing between the real world and what AI can draw on.</p>
+<blockquote>
+<p>What AI has access to is a slice of the real world, left over after layer upon layer of filtering.</p>
+</blockquote>
+<p>Following the chain down, the limits of what AI knows show up mainly in three places: reality that was never recorded, recorded data that is biased, and the wrong baseline used in moving from data to judgment.</p>
+<p>The first is the easiest to overlook: a great many things have never been written down by anyone. Financial reports, statutes, papers, software documentation: these fields are recorded copiously and consistently, and AI performs strongly there. But many of the important judgments in life, such as how skilled a renovation contractor is or how well a teacher teaches, happen every day and are well known to the people nearby. Nobody has put them into writing.</p>
+<p>This has nothing to do with how intelligent the model is. Where there is no data, AI can only guess. The worst part is that when it guesses, its tone is exactly the same as when it is right. It will not tell you “I actually have no material for this one.”</p>
+<h3>Layer two: having data does not mean the data can be used as is</h3>
+<p>The second layer is better hidden. Even where data exists, two things still have to be distinguished.</p>
+<p>First, whom the data represents. Compare two hospitals. On public data alone, one has a 1% mortality rate for a certain type of surgery and the other 3%, and it is easy to conclude that the first is better. But if the second is a large referral center that takes the severe cases other hospitals cannot handle, the two numbers never came from the same kind of patient. Both figures are entirely real, and comparing them directly still yields a wrong conclusion. In statistics this is called selection bias.</p>
+<p>Second, what the data is actually evaluating. Sunscreen is this kind of case. Online ratings may truly reflect “light, not sticky, pleasant to use,” but those dimensions do not necessarily answer what I care about, which is whether it prevents tanning.</p>
+<p>This is the point about public data most easily missed: the data being correct does not mean it answers your question. More samples do not remove the bias either. The more data there is, the more believable a biased conclusion looks.</p>
+<h3>Layer three: between information and judgment, a baseline is still missing</h3>
+<p>The third layer comes after the data. “Where is Harvard” is a question of fact, answerable with information. “Is this student at Harvard's level” is a question of judgment, and its nature is entirely different: any judgment first requires a baseline for comparison.</p>
+<p>When AI says “this price is clearly too high,” the thing to ask about is its baseline: compared with what? Compared with whom? That was the case with the price comparison at the start. AI's reasoning was not wrong. What it compared against was wrong. Unable to obtain the real data, it took what it could find as the baseline.</p>
+<p>When you see words such as good or bad, expensive or cheap, worth it or not, keep one more thing in mind: these words are judgments, not facts.</p>
+<p><strong>How you ask decides how it answers</strong></p>
+<p>The three layers above are all about what material AI has in hand. But even with identical material, the answer you get depends on something else: how you ask.</p>
+<p>Conversational AI is easily influenced by the frame of the question. When the question carries an assumption, AI tends to organize its material in that direction. Ask “what is wrong with this plan,” and it concentrates on finding faults. Ask “where is this plan most reasonable and least reasonable,” and the answer is entirely different. Choosing sunscreen was the same: add one condition, and the recommendation changed completely.</p>
+<blockquote>
+<p>AI is not a referee standing outside the question. How you ask directly decides how it answers.</p>
+</blockquote>
+<p>From here it is also clear why different AI tools have different limits. The ceiling of search-type AI is set mainly by public information. Conversational AI adds a further risk in how information is organized and judged. An agent goes a step beyond and turns judgment directly into action. The first two still belong mainly to the limits of knowing. The last has entered the limits of execution, which I take up in the next essay.</p>
+<h2>Four questions on the limits of what AI knows</h2>
+<p>Now the most practical part. Each layer above corresponds to a question you can ask on the spot. Before taking an AI answer as true, I run through these four.</p>
+<p><strong>Question one, visibility:</strong> does the thing I am asking about really leave data behind? If I could not find enough real information online myself without AI, asking directly will not produce a very reliable result.</p>
+<p><strong>Question two, representativeness:</strong> whom does this data actually represent? What kind of people are in it, and what kind are not? Under what conditions was it produced? If it is reviews or forum posts that people chose to write, ask further: who has more motive to leave a record?</p>
+<p><strong>Question three, baseline:</strong> what are you comparing with what? Have it list the objects of comparison and the variables that affect the conclusion, one by one.</p>
+<p><strong>Question four, falsifiability:</strong> under what conditions would your judgment be wrong? Have it state clearly which parts are fact, which are inference, and which are only guesses. This question is the most useful, because it forces AI to put its assumptions on the table.</p>
+<p>After the four questions, AI's answer will not have become more accurate. But you will know which part can be used directly and which part you need to verify yourself.</p>
+<p>A word about ourselves. Why are we so sensitive to this problem? Because in educational planning, what we face every day is exactly the mass of judgments that public data does not cover: which professor really suits this child, which path is worth three years of a family's investment. We ask these four questions on behalf of families every day.</p>
+<p>Our team has been rooted in Boston for nearly ten years, works long-term with scholars from Harvard, MIT, Stanford, and other leading universities, and has made three things its own standard:</p>
+<p><strong>Research done on site.</strong> Students enter a lab in person in the summer to do research there, and continue online after returning home.</p>
+<p><strong>A full paper cycle.</strong> From choosing the topic through the research to publication, students take part in the complete cycle of a paper.</p>
+<p><strong>A top research environment and top people.</strong> World-class labs and researchers, which is where a taste for science at the frontier is formed.</p>
+<p>If you are planning a path for your child, you are welcome to <a href="../../en/book.html">book a one-on-one consultation</a>.</p>
+<h2>Redefining what it means to “know how to use AI”</h2>
+<p>Back to where this essay lands. I am not saying “use AI less” or “do not trust AI.” I use it every day myself.</p>
+<p>We used to say someone “knows how to use AI” when they could write prompts, choose models, and get it to do work. The AI literacy that matters more from here on is the four questions above, plus one thing they cannot cover: knowing when you must leave the screen and go back to the real world to verify.</p>
+<blockquote>
+<p>The real danger in the AI era may be something other than not knowing the answer. It is believing too early that you already know it, while not knowing what the model cannot see.</p>
+</blockquote>
+<p>The next essay is about the limits of execution: when AI starts doing things for us, what should we hand over, and what should stay in our own hands.</p>
+</div>
+
+<div class="endcta"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="../../en/book.html">Book a call</a></div></div>
+<div class="readnext"><h2>Keep reading</h2><ul class="alist"><li><a href="../../en/articles/what-ai-is-not-responsible-for.html"><h3>What AI Is Not Responsible For: The Limits of AI at Work</h3><span class="min">7 min read</span><p>Someone who cannot write code at all built a piece of software with AI. This essay covers how agents are entering work, which jobs can be handed to them, which should not be handed over entirely, and how to hand work over safely.</p></a></li><li><a href="../../en/articles/big-company-disease-and-ai.html"><h3>Big-Company Disease Is Holding Back AI&#x27;s Gains</h3><span class="min">6 min read</span><p>McKinsey&#x27;s survey says 88% of companies are using AI, and only about 6% are seeing it in profits. This essay starts with companies, moves to hiring, then to universities, and ends with children who are still in school.</p></a></li><li><a href="../../en/articles/first-step-automation.html"><h3>The First Step in Handing Work to AI: Learning to Automate</h3><span class="min">6 min read</span><p>Many employees in my company can already use AI to write a weekly report, and still start from scratch every week. This essay describes what I teach them: get clear on the goal, break down the process, screen each step, and then have AI run on schedule. It includes a diagnostic prompt you can copy.</p></a></li></ul></div>
+</div></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../../en/courses.html">Courses</a><a href="../../en/tools.html">Free tools</a><a href="../../en/articles.html">Articles</a><a href="../../en/philosophy.html">Approach</a><a href="../../en/about.html">Team</a><a href="../../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
