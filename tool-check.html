@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息核查工具｜Great Guide AI</title>
+<meta name="description" content="核查网上的说法和 AI 给的答案：把内容拆成事实、结论和价值判断，逐条查来源、查推理，给出可以相信到什么程度。">
+<meta property="og:title" content="信息核查工具｜Great Guide AI">
+<meta property="og:description" content="核查网上的说法和 AI 给的答案：把内容拆成事实、结论和价值判断，逐条查来源、查推理，给出可以相信到什么程度。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="canonical" href="https://greatguideai.com/tool-check.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://greatguideai.com/tool-check.html">
+<link rel="alternate" hreflang="en" href="https://greatguideai.com/en/tool-check.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="p-tool-check">
+<header class="top"><div class="wrap">
+<a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="en/tool-check.html" lang="en">English</a>
+<nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>信息核查工具</h1><p class="sub">AI 说得很流利，不代表说得对。先查来源，再谈对错。</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">第 1 步　选一个场景</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="claim" aria-selected="true">核查一个说法</button><button type="button" class="tab" role="tab" data-scene="ai" aria-selected="false">核查 AI 给的答案</button></div>
+<p class="rule"><b>规矩</b><span id="st-rule"></span></p>
+<h2 class="stephead">第 2 步　填写内容</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">生成提示词</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">第 3 步　复制提示词，贴进你常用的 AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
+<p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。不要填真实姓名、学校和住址。</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "claim", "name": "核查一个说法", "rule": "先查来源，再谈对错。", "fields": [["claim", "要核查的说法", "粘贴观点、结论或数据", "textarea", true], ["where", "在哪里看到的", "例如：一条短视频、同学转发的文章", "text", true]], "tpl": "我是一名{grade}学生。我要核查的说法是：{claim}。我是在这里看到的：{where}。\n请先把它拆成：1. 可以被外部验证的事实；2. 从事实推出的结论；3. 其中包含的价值判断。\n对于事实部分，请联网核查来源、样本、时间和完整上下文，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误。每一条都给出来源和日期。\n在假设相关事实成立的情况下，继续检查：1. 这些事实能否推出当前结论；2. 是否藏着未经验证的假设；3. 是否混淆了相关性和因果关系；4. 是否遗漏了其他解释或关键信息；5. 结论在什么条件下成立或失效。\n最后请输出：1. 哪些事实可信，哪些需要修正；2. 推理链中最关键的漏洞；3. 补强后的最合理版本；4. 我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}, {"id": "ai", "name": "核查 AI 给的答案", "rule": "流利不等于正确。", "fields": [["question", "我问 AI 的问题", "粘贴你的原问题", "textarea", true], ["answer", "AI 的回答", "粘贴 AI 的原回答", "textarea", true]], "tpl": "我是一名{grade}学生。我问了 AI 这个问题：{question}。它的回答是：{answer}。\n请你当一位严格的事实核查员，逐条检查这份回答：1. 把它拆成一条条可以验证的事实陈述；2. 联网核查每一条，给出来源和日期，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误；3. 特别检查其中引用的论文、数据、人名和链接是否真实存在；4. 指出回答里推理不成立的地方；5. 给出修正后的版本，并说明我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}], "need": "请先填写：", "grade": "年级"}</script>
+</div></section>
+<section class="section tint"><div class="wrap cols2">
+<div><h2>这个工具练什么</h2><dl class="edu"><dt>对应的场景</dt><dd>写报告之前核对资料、看到社交媒体上的说法、AI 给了答案但你拿不准。</dd><dt>练的能力</dt><dd>判断 AI 的好处、风险和影响，这是美国教育部 AI 素养定义里的一项。</dd></dl></div>
+<div><h2>用的时候留心三件事</h2><ol class="steps prose"><li>用能联网的 AI 来核查。不能联网的 AI 只能凭记忆回答，核查结果不可靠。</li><li>核查的 AI 自己也会出错。它给的每一个来源，点开原文看一眼。</li><li>核查不了的内容，就标成“没查到”，不要写进作业当成事实。</li></ol></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="tools.html">查看全部工具</a></div></div></section>
+<section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约咨询</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · 美国马萨诸塞州波士顿</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="页脚导航"><a href="courses.html">课程</a><a href="tools.html">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html">预约咨询</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

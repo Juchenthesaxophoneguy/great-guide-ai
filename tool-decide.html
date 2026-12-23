@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选课与活动决策工具｜Great Guide AI</title>
+<meta name="description" content="给纠结选课、选活动、选夏校的学生和家长：AI 把两个选项各自讲到最强，找出关键变量，或者设计一个小实验先试再定。">
+<meta property="og:title" content="选课与活动决策工具｜Great Guide AI">
+<meta property="og:description" content="给纠结选课、选活动、选夏校的学生和家长：AI 把两个选项各自讲到最强，找出关键变量，或者设计一个小实验先试再定。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="canonical" href="https://greatguideai.com/tool-decide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://greatguideai.com/tool-decide.html">
+<link rel="alternate" hreflang="en" href="https://greatguideai.com/en/tool-decide.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="p-tool-decide">
+<header class="top"><div class="wrap">
+<a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="en/tool-decide.html" lang="en">English</a>
+<nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>选课与活动决策工具</h1><p class="sub">纠结说明两边都有道理。把两边都讲到最强，再看真正的分歧在哪。</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">第 1 步　选一个场景</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="steel" aria-selected="true">二选一：双向论证</button><button type="button" class="tab" role="tab" data-scene="trial" aria-selected="false">先试一小步再定</button></div>
+<p class="rule"><b>规矩</b><span id="st-rule"></span></p>
+<h2 class="stephead">第 2 步　填写内容</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">生成提示词</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">第 3 步　复制提示词，贴进你常用的 AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
+<p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。不要填真实姓名、学校和住址。</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "steel", "name": "二选一：双向论证", "rule": "两边都要讲到最强，再做决定。", "fields": [["choice", "要做的决定", "写清两个选项，例如：下学年选 AP 物理 1 还是 AP 生物", "textarea", true], ["goal", "我的目标", "例如：想申请工程方向，同时保住 GPA", "text", true], ["limit", "现实限制", "例如：每周已有 10 小时游泳训练", "text", true]], "tpl": "我是一名{grade}学生。我需要做的决定是：{choice}。我的目标：{goal}。现实限制：{limit}。\n先别急着回答，也别默认我已经把问题想清楚。请先做一次双向钢人论证（把每一边的理由都讲到最强）：1. 用最完整、有力的方式，重述我真正需要做出的选择；2. 分别给出支持两个方向的最强理由、适用条件、最大收益、最大风险，以及最难回答的反对意见；3. 找出双方真正的分歧、最可能改变结论的关键变量，以及还需要补充的信息；4. 只问我一个最可能改变结论的问题。\n等我回答以后，再给出明确判断、理由、适用条件和下一步行动。涉及学校的具体规定时，提醒我去向学校辅导员确认。"}, {"id": "trial", "name": "先试一小步再定", "rule": "能试的事，不靠猜。", "fields": [["choice", "我在纠结的事", "例如：要不要加入机器人队", "textarea", true], ["days", "能接受的试验周期", "例如：两周", "text", true]], "tpl": "我是一名{grade}学生。我正在纠结的是：{choice}。\n请先找出这个决定背后最需要验证的 3 个假设，再选出最可能改变最终结论的那一个。\n围绕这个假设，帮我设计一个低成本、做错了也能收回、能在{days}内完成的小实验。\n请写清：1. 具体要做什么；2. 需要投入多少时间；3. 观察什么；4. 什么结果支持继续；5. 什么结果提醒我停下；6. 实验结束后我能多知道什么。\n最后告诉我，明天就能开始的第一个动作是什么。"}], "need": "请先填写：", "grade": "年级"}</script>
+</div></section>
+<section class="section tint"><div class="wrap cols2">
+<div><h2>这个工具练什么</h2><dl class="edu"><dt>对应的场景</dt><dd>选课（AP 物理还是 AP 生物）、选活动（留乐队还是去机器人队）、暑假安排（科研还是夏校）。</dd><dt>练的能力</dt><dd>权衡和识别关键变量：知道哪一条信息会改变结论，就去把它查清楚。</dd></dl></div>
+<div><h2>用的时候留心三件事</h2><ol class="steps prose"><li>AI 不了解你们学校的排课、老师和毕业要求。这些事实先问学校辅导员。</li><li>AI 的作用是把两边的理由摆清楚。决定由你和家人来做。</li><li>能先试一小步的事，就别只靠想。旁听一节课、参加一次训练，比想一个月有用。</li></ol></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="tools.html">查看全部工具</a></div></div></section>
+<section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约咨询</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · 美国马萨诸塞州波士顿</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="页脚导航"><a href="courses.html">课程</a><a href="tools.html">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html">预约咨询</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

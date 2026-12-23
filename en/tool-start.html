@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First project starter | Great Guide AI</title>
+<meta name="description" content="For middle and high school students starting a first project: AI uses questions to help you find one real person with a need, then designs an experiment you can finish in 7 days.">
+<meta property="og:title" content="First project starter | Great Guide AI">
+<meta property="og:description" content="For middle and high school students starting a first project: AI uses questions to help you find one real person with a need, then designs an experiment you can finish in 7 days.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="canonical" href="https://greatguideai.com/en/tool-start.html">
+<link rel="alternate" hreflang="en" href="https://greatguideai.com/en/tool-start.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://greatguideai.com/tool-start.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-tool-start">
+<header class="top"><div class="wrap">
+<a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../tool-start.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../en/courses.html">Courses</a><a href="../en/tools.html" aria-current="page">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>First project starter</h1><p class="sub">A good project starts with a real person. Find who needs something before deciding what to build.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">Step 1  Pick a situation</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="find" aria-selected="true">From interest to a real user</button><button type="button" class="tab" role="tab" data-scene="test" aria-selected="false">Design a 7-day experiment</button></div>
+<p class="rule"><b>Rule</b><span id="st-rule"></span></p>
+<h2 class="stephead">Step 2  Fill in the details</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">Grade<input id="st-grade" type="text" placeholder="For example: 9th grade" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">Build the prompt</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">Step 3  Copy the prompt and paste it into your AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">Fill in the details above and the prompt will appear here.</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="Copied" disabled>Copy the prompt</button></div>
+<p class="formnote" style="margin-top:14px">Everything is generated in your browser. Nothing is uploaded. Leave out real names, your school and your address.</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "find", "name": "From interest to a real user", "rule": "Your user must be someone you can name and get time with.", "fields": [["interest", "What I am interested in", "For example: baking, basketball stats, helping older people use phones", "text", true], ["people", "People I can reach", "For example: my aunt who runs a restaurant, the school band teacher, neighbors", "textarea", true]], "tpl": "I am a {grade} student and I want to start my first project. I am interested in: {interest}. People I can reach: {people}.\nDo not give me project ideas yet. Run a Socratic interview with me, at most 6 questions, to help me find one real user (the person who would actually use what I build) and one specific pain point they have.\nRules: 1. Ask one question at a time and choose the next from my reply. 2. Separate what I have seen with my own eyes from what I am guessing. 3. Before each question, say in one sentence what my last reply changed in your judgment. 4. Ask only questions that could change the conclusion, and stop when you have enough.\nWhen the interview ends, give me: 1. who the user is; 2. what their pain point is and how they get by today; 3. which points are confirmed facts and which are still my assumptions; 4. five questions to ask when I interview them; 5. the project direction in one sentence.\nAfter I confirm it, tell me the first step."}, {"id": "test", "name": "Design a 7-day experiment", "rule": "Check that someone wants it before building the full version.", "fields": [["idea", "Project idea", "One or two sentences on what you want to build", "textarea", true], ["user", "Who the user is", "For example: my aunt, who runs a restaurant with 8 tables", "text", true], ["days", "Time I have", "For example: 7 days, 1 hour a day", "text", true]], "tpl": "I am a {grade} student. My project idea: {idea}. The user: {user}. Time I have: {days}.\nFirst list the 3 assumptions that must be true for this idea to work, then pick the one most likely to sink the whole idea.\nAround that assumption, design the smallest experiment I can finish in this time, at almost no cost, and undo if it goes wrong. It is a smaller version of an MVP (minimum viable product): only the piece that tests this assumption.\nSpell out: 1. exactly what to do; 2. the time and materials needed; 3. what to measure; 4. what result means keep going; 5. what result means change direction; 6. the first action I can take tomorrow.\nDo not build it for me."}], "need": "Please fill in: ", "grade": "Grade"}</script>
+</div></section>
+<section class="section tint"><div class="wrap cols2">
+<div><h2>What this tool trains</h2><dl class="edu"><dt>Where it fits</dt><dd>Choosing a topic for an extracurricular project, an entrepreneurship class, a science fair or a community service project.</dd><dt>The skill it builds</dt><dd>Needs interviews and testable assumptions: replacing “I think it is useful” with “I asked, and they need it”.</dd></dl></div>
+<div><h2>Three things to watch while using it</h2><ol class="steps prose"><li>Your user, the person who will actually use what you build, must be someone you can talk to in person or online. A “typical user” AI makes up does not count.</li><li>The direction AI gives you is a draft. Take it to that person for 20 minutes and go with what they say.</li><li>A bad result is still useful. It tells you to change direction now and saves the months after.</li></ol></div>
+</div></section>
+<section class="section"><div class="wrap"><h2>Next step</h2><p class="intro" style="color:var(--text)">To have AI walk you through the first three boxes on page one of a business plan, use the “Starting a targeted venture” skill.</p><div class="btns" style="margin-top:20px"><a class="btn btn-dark" href="../en/tool-venture.html">Get this skill</a><a class="btn btn-line" href="../en/tools.html">See all tools</a></div></div></section>
+<section class="band"><div class="wrap"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns"><a class="btn btn-primary" href="../en/book.html">Book a call</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../en/courses.html">Courses</a><a href="../en/tools.html">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

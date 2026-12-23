@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天赋发现工具｜Great Guide AI</title>
+<meta name="description" content="给初高中生的优势探索提示词：AI 通过提问，从具体经历里找出优势线索；再陪你设计三个不同的高中版本。只给线索，不贴标签。">
+<meta property="og:title" content="天赋发现工具｜Great Guide AI">
+<meta property="og:description" content="给初高中生的优势探索提示词：AI 通过提问，从具体经历里找出优势线索；再陪你设计三个不同的高中版本。只给线索，不贴标签。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="canonical" href="https://greatguideai.com/tool-talent.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://greatguideai.com/tool-talent.html">
+<link rel="alternate" hreflang="en" href="https://greatguideai.com/en/tool-talent.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="p-tool-talent">
+<header class="top"><div class="wrap">
+<a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="en/tool-talent.html" lang="en">English</a>
+<nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>天赋发现工具</h1><p class="sub">天赋藏在你反复去做、做完还有精神的事情里。这个工具帮你把线索找出来，再用行动去验证。</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">第 1 步　选一个场景</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="clues" aria-selected="true">找出优势线索</button><button type="button" class="tab" role="tab" data-scene="paths" aria-selected="false">设计三个高中版本</button></div>
+<p class="rule"><b>规矩</b><span id="st-rule"></span></p>
+<h2 class="stephead">第 2 步　填写内容</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">生成提示词</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">第 3 步　复制提示词，贴进你常用的 AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
+<p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。不要填真实姓名、学校和住址。</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "clues", "name": "找出优势线索", "rule": "这是探索，不是测评。结论只算线索。", "fields": [["love", "没人要求也会做很久的事", "例如：拆装旧电子产品、给同学讲题、画同人漫画", "textarea", true], ["easy", "别人觉得难、我觉得不费劲的事", "例如：一眼看出数据表里哪里不对", "textarea", true]], "tpl": "我是一名{grade}学生，想了解自己的优势。没人要求我也会做很久的事：{love}。别人觉得难、我觉得不费劲的事：{easy}。\n请你当一位温和、认真的成长教练，通过对话帮我找线索。\n规则：1. 每次只问一个问题，最多问 8 个；先简短回应我上一条回答，再问下一个；2. 多问具体的事：当时在做什么、和谁一起、做了多久、做完是什么感觉；3. 要覆盖三条线：没人要求我也会投入的事；别人觉得难而我觉得自然的事；做完虽然累却很有精神的事，以及我做得好却很消耗的事；4. 所有判断都要对应我讲过的具体经历，证据不足时用“可能”，并继续追问；5. 不要给我贴性格类型或心理学标签，不做任何诊断，不评价我的家人和老师；6. 如果我提到让我很难受的事，请建议我和父母、老师或学校辅导员谈一谈，然后回到优势的话题。\n信息足够以后，请输出一份 800 到 1200 字的《优势线索卡》：1. 2 到 3 条最有证据的优势线索，每条对应我讲过的经历；2. 让我回血的活动和消耗我的活动；3. 这些优势在什么环境里容易发挥；4. 接下来 30 天可以做的 3 个小尝试，用来验证这些线索。\n请写明：这些只是线索，需要用行动去验证。"}, {"id": "paths", "name": "设计三个高中版本", "rule": "三个版本都得是你真心愿意过的。", "fields": [["now", "现在的课程和活动", "列出你这学期的课、社团和校外活动", "textarea", true], ["care", "我在意的事", "例如：想有时间打球、想做出一个真有人用的东西", "textarea", true], ["worry", "现在最纠结的问题", "例如：要不要为了成绩退出乐队", "text", true]], "tpl": "我是一名{grade}学生。我现在的课程和活动：{now}。我在意的事：{care}。我现在最纠结的问题：{worry}。\n请帮我做一次规划练习，把接下来两到三年当成一个可以设计、可以小步试错的项目。\n规则：1. 每次只问一个问题，最多问 6 个；2. 先帮我区分“改变不了的现实”（比如学校开什么课、我的年龄）和“可以动手设计的问题”；3. 不评判我的选择，也不替我做决定；4. 不要给我贴标签。\n然后陪我写出三个不同的版本：第一个是我现在正在走的路；第二个是假如第一条路走不通，我会选的路；第三个是假如不考虑别人的评价，我最想试的路。\n每个版本请包括：一句话标题、每学年的重点、2 个需要验证的问题、一个本月就能做的小尝试（比如找一位学长学姐聊 20 分钟，或者旁听一次活动）。\n最后提醒我：这三个版本都可以先试再调。建议我带着它和父母或升学顾问一起讨论。"}], "need": "请先填写：", "grade": "年级"}</script>
+</div></section>
+<section class="section tint"><div class="wrap cols2">
+<div><h2>这个工具练什么</h2><dl class="edu"><dt>对应的场景</dt><dd>选课、选活动、考虑专业方向之前，先弄清自己的优势在哪。</dd><dt>练的能力</dt><dd>自我认知和基于证据做判断：每一条结论都要对应一段真实经历。</dd></dl></div>
+<div><h2>用的时候留心三件事</h2><ol class="steps prose"><li>这是一次探索，不是心理测评。AI 给出的只是线索，要用接下来 30 天的小尝试去验证。</li><li>建议家长陪着做，或者做完以后和家长、老师、升学顾问一起看结果。</li><li>不要填真实姓名、学校和住址。聊到让你难受的事，先停下，去找信任的大人谈。</li></ol></div>
+</div></section>
+<section class="section"><div class="wrap"><h2>下一步</h2><p class="intro" style="color:var(--text)">想和老师一起把这些线索变成课程和活动规划，可以预约一次咨询。</p><div class="btns" style="margin-top:20px"><a class="btn btn-dark" href="book.html">预约咨询</a><a class="btn btn-line" href="tools.html">查看全部工具</a></div></div></section>
+<section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约咨询</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · 美国马萨诸塞州波士顿</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="页脚导航"><a href="courses.html">课程</a><a href="tools.html">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html">预约咨询</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

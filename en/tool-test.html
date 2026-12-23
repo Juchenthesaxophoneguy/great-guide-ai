@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test prep tool | Great Guide AI</title>
+<meta name="description" content="A prompt builder for SAT, ACT, AP and TOEFL prep: diagnose a missed question, learn one topic properly, find weak spots before the test. AI asks first and does not hand over the answer.">
+<meta property="og:title" content="Test prep tool | Great Guide AI">
+<meta property="og:description" content="A prompt builder for SAT, ACT, AP and TOEFL prep: diagnose a missed question, learn one topic properly, find weak spots before the test. AI asks first and does not hand over the answer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Guide AI">
+<link rel="canonical" href="https://greatguideai.com/en/tool-test.html">
+<link rel="alternate" hreflang="en" href="https://greatguideai.com/en/tool-test.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://greatguideai.com/tool-test.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-tool-test">
+<header class="top"><div class="wrap">
+<a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
+<a class="lang" href="../tool-test.html" lang="zh-Hans">中文</a>
+<nav class="nav" aria-label="Main"><a href="../en/courses.html">Courses</a><a href="../en/tools.html" aria-current="page">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html" class="navcta">Book a call</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>Test prep tool</h1><p class="sub">Copying the right answer is not review. Have AI find where you went wrong, then explain, then test you.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="tool" id="study-tool">
+<h2 class="stephead">Step 1  Pick a situation</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="miss" aria-selected="true">Diagnose a missed question</button><button type="button" class="tab" role="tab" data-scene="concept" aria-selected="false">Learn one topic properly</button><button type="button" class="tab" role="tab" data-scene="plan" aria-selected="false">Find weak spots before the test</button></div>
+<p class="rule"><b>Rule</b><span id="st-rule"></span></p>
+<h2 class="stephead">Step 2  Fill in the details</h2>
+<form class="toolform" id="st-form" novalidate>
+<label for="st-grade">Grade<input id="st-grade" type="text" placeholder="For example: 9th grade" autocomplete="off"></label>
+<div id="st-fields"></div>
+<button class="btn btn-dark" type="submit">Build the prompt</button>
+<p class="need" id="st-need" role="alert"></p>
+</form>
+<h2 class="stephead">Step 3  Copy the prompt and paste it into your AI</h2>
+<div class="out" id="st-out" aria-live="polite"><p class="empty">Fill in the details above and the prompt will appear here.</p></div>
+<div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="Copied" disabled>Copy the prompt</button></div>
+<p class="formnote" style="margin-top:14px">Everything is generated in your browser. Nothing is uploaded. Leave out real names, your school and your address.</p>
+</div>
+<script type="application/json" id="st-data">{"scenes": [{"id": "miss", "name": "Diagnose a missed question", "rule": "Redo it by yourself first. Open AI only if you are still stuck.", "fields": [["exam", "Test and subject", "For example: SAT Math, AP Biology, TOEFL Reading", "text", true], ["problem", "The question I missed", "Paste the question here", "textarea", true], ["mine", "My answer and my thinking", "Write what you chose and why", "textarea", true]], "tpl": "I am a {grade} student preparing for {exam}. I got this question wrong: {problem}. My answer and my thinking at the time: {mine}. Please act as my test prep coach. Do not explain yet and do not give me the correct answer.\nWork like this: 1. Ask me one question at a time, choosing the next one from my reply, at most 5 questions, to find out whether I missed it because of a gap in knowledge, misreading the question, choosing the wrong method, or a calculation slip. 2. Before each question, say in one sentence what my last reply changed in your judgment. 3. Once you find the cause, name it in one sentence and have me redo the question by myself. 4. After I get it right, give me 2 new questions on the same skill, asked in a different way, for me to do alone, then mark each one. 5. Finally, help me write one error-log entry: the skill tested, why I missed it, and what to check first next time."}, {"id": "concept", "name": "Learn one topic properly", "rule": "Following the explanation is not knowing it. Getting the check questions right is.", "fields": [["exam", "Test and subject", "For example: AP Calculus BC", "text", true], ["concept", "Topic or concept", "For example: implicit differentiation", "text", true]], "tpl": "I am a {grade} student preparing for {exam}, and I want to understand this topic: {concept}.\nPlease explain it in two layers. Layer one, beginner version: plain language and one concrete example, so that someone with no background can follow. Layer two, exam version: use the exact terms {exam} uses, and cover the core mechanism, when it applies, and the most common ways this topic is tested, including the traps.\nThen give me: 1. a table matching the beginner wording to the exam terms; 2. the places I am most likely to misunderstand; 3. three check questions from easy to hard, without answers, and mark each one after I respond."}, {"id": "plan", "name": "Find weak spots before the test", "rule": "Order the plan by points lost, not by chapter.", "fields": [["exam", "Test and subject", "For example: ACT", "text", true], ["date", "Time left before the test", "For example: 6 weeks", "text", true], ["scores", "Recent scores", "Total and section scores from your last one or two practice tests", "textarea", true], ["time", "Time I can put in each week", "For example: 6 hours a week", "text", true]], "tpl": "I am a {grade} student preparing for {exam}, with {date} left. My recent scores: {scores}. Each week I can put in: {time}.\nDo not give me a plan yet. Ask me one question at a time, at most 4, to find the question types where I lose the most points and why.\nThen give me: 1. my 3 weakest areas ordered by points lost, each with the evidence; 2. a week-by-week schedule up to the test, with one focus per week; 3. a pass standard for each weak area, meaning what I must be able to do before it counts as fixed; 4. what I can set aside for now.\nIf the information is not enough to judge, tell me which data is missing, such as section scores from one full practice test."}], "need": "Please fill in: ", "grade": "Grade"}</script>
+</div></section>
+<section class="section tint"><div class="wrap cols2">
+<div><h2>What this tool trains</h2><dl class="edu"><dt>Where it fits</dt><dd>Reviewing missed questions, relearning topics and planning the last weeks before the SAT, ACT, AP exams or TOEFL.</dd><dt>The skill it builds</dt><dd>Metacognition: knowing what you do not know and why, then deciding where your time goes.</dd></dl></div>
+<div><h2>Three things to watch while using it</h2><ol class="steps prose"><li>AI gets test questions wrong and can invent an “official explanation”. Check its answers against the official answer key.</li><li>Practice with official past papers. Questions AI writes only check a skill; they do not match real test difficulty.</li><li>Finish without AI: close the laptop and redo the questions by yourself, timed.</li></ol></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="../en/tools.html">See all tools</a></div></div></section>
+<section class="band"><div class="wrap"><h2>Want to talk about your own child?</h2><p>Book a 15-minute call about how your child uses AI today and what to do next.</p><div class="btns"><a class="btn btn-primary" href="../en/book.html">Book a call</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="mark" href="../en/index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · Boston, Massachusetts</p><p><a href="mailto:juchenwang200629@gmail.com">juchenwang200629@gmail.com</a></p></div>
+<nav aria-label="Footer"><a href="../en/courses.html">Courses</a><a href="../en/tools.html">Free tools</a><a href="../en/articles.html">Articles</a><a href="../en/philosophy.html">Approach</a><a href="../en/about.html">Team</a><a href="../en/book.html">Book a call</a></nav>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

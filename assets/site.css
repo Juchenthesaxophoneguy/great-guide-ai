@@ -381,3 +381,13 @@ form.gg .btn,.toolform .btn{justify-self:start}
 .foot .mark{color:#fff}
 .foot .footline{margin-top:14px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:flex-start}
+
+/* tool index groups + what-it-trains block */
+.toolgroup{padding-top:0;padding-bottom:56px}
+.toolgroup.first{padding-top:64px}
+.toolgroup h2{font-size:26px}
+.toolgroup .tiles{margin-top:22px}
+.edu{margin:18px 0 0}
+.edu dt{font-size:14px;font-weight:700;color:var(--blue);margin-top:18px}
+.edu dt:first-child{margin-top:0}
+.edu dd{margin:6px 0 0;font-size:17px;line-height:1.7}
