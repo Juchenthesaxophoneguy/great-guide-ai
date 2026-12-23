@@ -390,10 +390,7 @@ form.gg .btn,.toolform .btn{justify-self:start}
 .toolgroup{padding-top:0;padding-bottom:56px}
 .toolgroup.first{padding-top:64px}
 .toolgroup h2{font-size:26px}
-.toolgroup .tiles{margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.toolgroup .tiles>:first-child:nth-last-child(odd){grid-column:1/-1;flex-direction:row;gap:22px;align-items:flex-start}
-.toolgroup .tiles>:first-child:nth-last-child(odd) .go{margin-top:6px}
-@media (max-width:860px){.toolgroup .tiles{grid-template-columns:1fr}.toolgroup .tiles>:first-child:nth-last-child(odd){flex-direction:column;gap:16px}}
+.toolgroup .tiles{margin-top:22px}
 .edu{margin:18px 0 0}
 .edu dt{font-size:14px;font-weight:700;color:var(--blue);margin-top:18px}
 .edu dt:first-child{margin-top:0}
@@ -401,7 +398,6 @@ form.gg .btn,.toolform .btn{justify-self:start}
 
 /* report round, 2026-12-22: orphan lines, booking form, comparison table, FAQ */
 p,li,dd,summary{text-wrap:pretty}
-.phead .sub,.intro,.tagline,.band p{text-wrap:balance}
 form.gg .checks{border:0;padding:0;margin:0;min-width:0}
 form.gg .checks legend{font-size:14.5px;font-weight:700;padding:0;margin-bottom:8px}
 form.gg .chkrow{display:flex;flex-wrap:wrap;gap:8px}
