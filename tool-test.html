@@ -25,25 +25,26 @@
 <header class="top"><div class="wrap">
 <a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a>
 <a class="lang" href="en/tool-test.html" lang="en">English</a>
-<nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
+<nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约免费咨询</a></nav>
 </div></header>
 <main>
 <section class="phead"><div class="wrap"><h1>标化备考工具</h1><p class="sub">错题不是抄一遍正确答案就算订正。让 AI 先问出你错在哪，再讲，再检验。</p></div></section>
 <section class="section"><div class="wrap">
 <div class="tool" id="study-tool">
-<h2 class="stephead">第 1 步　选一个场景</h2>
+<h2 class="stephead">第 1 步：选一个场景</h2>
 <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="miss" aria-selected="true">错题诊断</button><button type="button" class="tab" role="tab" data-scene="concept" aria-selected="false">把一个考点讲透</button><button type="button" class="tab" role="tab" data-scene="plan" aria-selected="false">考前排查薄弱点</button></div>
 <p class="rule"><b>规矩</b><span id="st-rule"></span></p>
-<h2 class="stephead">第 2 步　填写内容</h2>
+<h2 class="stephead">第 2 步：填写内容</h2>
 <form class="toolform" id="st-form" novalidate>
 <label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
 <div id="st-fields"></div>
 <button class="btn btn-dark" type="submit">生成提示词</button>
 <p class="need" id="st-need" role="alert"></p>
 </form>
-<h2 class="stephead">第 3 步　复制提示词，贴进你常用的 AI</h2>
+<h2 class="stephead">第 3 步：复制提示词，贴进你常用的 AI</h2>
 <div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
 <div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
+<p class="after" id="st-after" hidden>想让老师带着把这一步做完？ <a href="courses.html">了解两门项目课</a><span aria-hidden="true"> · </span><a href="book.html">预约免费咨询</a></p>
 <p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。不要填真实姓名、学校和住址。</p>
 </div>
 <script type="application/json" id="st-data">{"scenes": [{"id": "miss", "name": "错题诊断", "rule": "先自己重做一遍，还是不会，再打开 AI。", "fields": [["exam", "考试与科目", "例如：SAT 数学、AP 生物、托福阅读", "text", true], ["problem", "做错的题", "把题目贴在这里", "textarea", true], ["mine", "我的答案和当时的思路", "写下你选了什么、为什么这么选", "textarea", true]], "tpl": "我是一名{grade}学生，正在备考{exam}。这道题我做错了：{problem}。我的答案和当时的思路是：{mine}。请你当我的备考教练。先不要讲解，也不要直接给正确答案。\n请按下面的方式进行：1. 每次只问我一个问题，根据我的回答决定下一问，最多问 5 个，目标是找出我错在知识点没掌握、题目没读懂、方法选错，还是计算失误；2. 每次提问前，用一句话说明我上一条回答让你更新了什么判断；3. 找到原因后，用一句话点明我的错因，再让我自己重做这道题；4. 我做对以后，请出 2 道考查同一个考点、换了问法的新题，让我独立完成，再逐题批改；5. 最后帮我写一条错题记录：考点、我的错因、下次遇到同类题先检查什么。"}, {"id": "concept", "name": "把一个考点讲透", "rule": "听懂不算会，答对检验题才算。", "fields": [["exam", "考试与科目", "例如：AP 微积分 BC", "text", true], ["concept", "考点或概念", "例如：隐函数求导", "text", true]], "tpl": "我是一名{grade}学生，正在备考{exam}，想弄懂这个考点：{concept}。\n请分两层解释：第一层，入门版。用生活化的语言和一个具体例子，让没有基础的人也能听懂。第二层，考试版。使用{exam}里的准确术语，讲清核心机制、适用条件，以及这个考点最常见的出题方式和陷阱。\n最后请整理：1. 入门说法与考试术语的对应关系；2. 我最容易理解错的地方；3. 出 3 道由易到难的检验题，先不给答案，等我作答以后再逐题批改。"}, {"id": "plan", "name": "考前排查薄弱点", "rule": "计划按丢分多少排，不按章节顺序排。", "fields": [["exam", "考试与科目", "例如：ACT", "text", true], ["date", "离考试还有多久", "例如：6 周", "text", true], ["scores", "最近的成绩", "写下最近一两次模考的总分和各部分得分", "textarea", true], ["time", "每周能投入的时间", "例如：每周 6 小时", "text", true]], "tpl": "我是一名{grade}学生，正在备考{exam}，离考试还有{date}。最近的成绩是：{scores}。我每周能投入：{time}。\n先不要给计划。请每次只问我一个问题，最多问 4 个，弄清我丢分最集中的题型和原因。\n然后请输出：1. 按丢分多少排序的 3 个薄弱点，每个都说明依据；2. 到考试前的每周安排，每周只设一个重点；3. 每个薄弱点的检验标准，也就是做到什么程度算补上；4. 哪些内容可以暂时放下。\n信息不够判断时，直接告诉我还缺哪份数据，比如一套完整模考的分项成绩。"}], "need": "请先填写：", "grade": "年级"}</script>
@@ -53,11 +54,11 @@
 <div><h2>用的时候留心三件事</h2><ol class="steps prose"><li>AI 会算错题，也会编造“官方解析”。它给的答案和讲解，对照官方答案核对一遍。</li><li>练习用官方真题。AI 出的新题只用来检验考点，不代表真实考试的难度。</li><li>最后一步脱离 AI：合上电脑，限时独立重做。</li></ol></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="tools.html">查看全部工具</a></div></div></section>
-<section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约咨询</a></div></div></section>
+<section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约一次免费的 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约免费咨询</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <div><a class="mark" href="index.html" aria-label="Great Guide AI"><span>Great Guide</span><b>AI</b></a><p class="footline">Great Guide LLC · 美国马萨诸塞州波士顿</p><p><a href="mailto:juchen@greatguideai.com">juchen@greatguideai.com</a></p></div>
-<nav aria-label="页脚导航"><a href="courses.html">课程</a><a href="tools.html">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html">预约咨询</a></nav>
+<nav aria-label="页脚导航"><a href="courses.html">课程</a><a href="tools.html">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html">预约免费咨询</a></nav>
 </div></footer>
 <script src="assets/site.js" defer></script>
 </body>

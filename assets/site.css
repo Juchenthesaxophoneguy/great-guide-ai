@@ -64,7 +64,7 @@ p{margin:0}
 .btn-dark:hover{background:var(--blue)}
 .btn-line{border-color:var(--ink);color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff}
-button.btn:disabled{opacity:.4;cursor:not-allowed}
+button.btn:disabled{background:#e6e8ee;border-color:#e6e8ee;color:#666c7e;cursor:not-allowed}
 
 /* announcement bar */
 .topbar{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;padding:9px 20px;text-align:center}
@@ -172,7 +172,11 @@ html[lang="en"] .hero h1{font-size:clamp(34px,4.5vw,56px);line-height:1.06}
 .fwsrc{margin-top:26px;font-size:14.5px;color:#dfe3ff}
 .fwsrc a{color:#fff;font-weight:700}
 @media (max-width:760px){.fwmap{grid-template-columns:1fr}}
-.work{list-style:none;margin:36px 0 0;padding:4px max(24px,calc((100vw - var(--w))/2 + 24px)) 18px;scroll-padding-inline:max(24px,calc((100vw - var(--w))/2 + 24px));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;align-items:flex-start}
+.work{list-style:none;margin:36px 0 0;padding:4px max(24px,calc((100vw - var(--w))/2 + 24px)) 18px;scroll-padding-inline:max(24px,calc((100vw - var(--w))/2 + 24px));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth;align-items:flex-start}
+.work::-webkit-scrollbar{display:none}
+.work-wrap{margin-top:0}
+.work-wrap .tr-btn{top:198px;transform:none}
+@media (max-width:760px){.work-wrap .tr-btn{display:none}}
 .work li{flex:none;scroll-snap-align:start}
 .work li.wide{width:min(560px,82vw)}
 .work li.tall{width:min(268px,60vw)}
@@ -386,8 +390,38 @@ form.gg .btn,.toolform .btn{justify-self:start}
 .toolgroup{padding-top:0;padding-bottom:56px}
 .toolgroup.first{padding-top:64px}
 .toolgroup h2{font-size:26px}
-.toolgroup .tiles{margin-top:22px}
+.toolgroup .tiles{margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolgroup .tiles>:first-child:nth-last-child(odd){grid-column:1/-1;flex-direction:row;gap:22px;align-items:flex-start}
+.toolgroup .tiles>:first-child:nth-last-child(odd) .go{margin-top:6px}
+@media (max-width:860px){.toolgroup .tiles{grid-template-columns:1fr}.toolgroup .tiles>:first-child:nth-last-child(odd){flex-direction:column;gap:16px}}
 .edu{margin:18px 0 0}
 .edu dt{font-size:14px;font-weight:700;color:var(--blue);margin-top:18px}
 .edu dt:first-child{margin-top:0}
 .edu dd{margin:6px 0 0;font-size:17px;line-height:1.7}
+
+/* report round, 2026-12-22: orphan lines, booking form, comparison table, FAQ */
+p,li,dd,summary{text-wrap:pretty}
+.phead .sub,.intro,.tagline,.band p{text-wrap:balance}
+form.gg .checks{border:0;padding:0;margin:0;min-width:0}
+form.gg .checks legend{font-size:14.5px;font-weight:700;padding:0;margin-bottom:8px}
+form.gg .chkrow{display:flex;flex-wrap:wrap;gap:8px}
+form.gg label.chk{display:inline-flex;font-weight:500;font-size:15px;cursor:pointer;position:relative}
+form.gg label.chk input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;padding:0;cursor:pointer}
+form.gg label.chk span{display:block;padding:8px 14px;border:1.5px solid #b3b9c9;border-radius:999px;background:#fff;line-height:1.35}
+form.gg label.chk input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+form.gg label.chk input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+form.gg .promise{font-size:15px;line-height:1.6;color:var(--ink);background:var(--mist);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px 14px;margin:2px 0 0}
+table.cmp th[scope=row]{white-space:nowrap;font-weight:700;color:var(--ink);text-align:left;vertical-align:top}
+table.cmp thead th a{color:inherit}
+table.cmp td{vertical-align:top}
+.faq{margin-top:22px;border-top:2px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;font-size:18px;line-height:1.45;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:24px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .15s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.faq p{padding:0 40px 20px 0;color:var(--muted);font-size:16.5px;line-height:1.75;max-width:44em}
+.after{margin-top:16px;font-size:15px;color:var(--muted)}
+.after a{font-weight:700;color:var(--blue)}
+table.cmp{min-width:600px}
+section[id],div[id].cat{scroll-margin-top:84px}

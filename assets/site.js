@@ -38,9 +38,9 @@
 
   // Home page: AI + X carousel. Buttons scroll one card; it also advances by itself until the visitor touches it.
   document.querySelectorAll('[data-carousel]').forEach(function (box) {
-    var row = box.querySelector('.tracks'), prev = box.querySelector('.prev'), next = box.querySelector('.next');
+    var row = box.querySelector('.tracks, .work'), prev = box.querySelector('.prev'), next = box.querySelector('.next');
     if (!row) return;
-    function step() { var c = row.querySelector('.track'); return c ? c.getBoundingClientRect().width + 20 : 340; }
+    function step() { var c = row.firstElementChild; return c ? c.getBoundingClientRect().width + 20 : 340; }
     function atEnd() { return row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
     function sync() { prev.disabled = row.scrollLeft <= 4; next.disabled = atEnd(); }
     function go(dir, n) { row.scrollBy({ left: dir * step() * (n || 1), behavior: 'smooth' }); }
@@ -54,7 +54,7 @@
     window.addEventListener('resize', sync);
     sync();
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm && 'IntersectionObserver' in window) {
+    if (!calm && !box.hasAttribute('data-noauto') && 'IntersectionObserver' in window) {
       var hover = false;
       box.addEventListener('mouseenter', function () { hover = true; });
       box.addEventListener('mouseleave', function () { hover = false; });
@@ -79,7 +79,7 @@
     var ruleBox = document.getElementById('st-rule');
     var out = document.getElementById('st-out');
     var need = document.getElementById('st-need');
-    var copyBtn = document.getElementById('st-copy');
+    var copyBtn = document.getElementById('st-copy'), afterEl = document.getElementById('st-after');
     var grade = document.getElementById('st-grade');
     var tabs = document.querySelectorAll('#study-tool .tab');
     var emptyHtml = out.innerHTML;
@@ -87,7 +87,7 @@
 
     function sceneById(id) { return data.scenes.filter(function (s) { return s.id === id; })[0]; }
 
-    function reset() { result = ''; out.innerHTML = emptyHtml; copyBtn.disabled = true; need.textContent = ''; }
+    function reset() { result = ''; out.innerHTML = emptyHtml; copyBtn.disabled = true; need.textContent = ''; if (afterEl) afterEl.hidden = true; }
 
     function select(id) {
       current = sceneById(id);
@@ -129,7 +129,7 @@
       need.textContent = '';
       result = current.tpl.replace(/\{(\w+)\}/g, function (m, k) { return values[k] !== undefined ? values[k] : m; });
       out.textContent = result;
-      copyBtn.disabled = false;
+      copyBtn.disabled = false; if (afterEl) afterEl.hidden = false;
       out.scrollIntoView({ block: 'nearest' });
     });
 
@@ -137,13 +137,28 @@
     select(data.scenes[0].id);
   })();
 
+  // Course page: a course's own button preselects that course in the inquiry form.
+  document.querySelectorAll('a[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('r-course');
+      if (!sel) return;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === a.dataset.pick) sel.selectedIndex = i;
+    });
+  });
+
   document.querySelectorAll('form.gg').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var lines = [];
+      var picked = {};
       form.querySelectorAll('input,select,textarea').forEach(function (el) {
+        if (el.type === 'checkbox') {
+          if (el.checked) (picked[el.dataset.label] = picked[el.dataset.label] || []).push(el.value);
+          return;
+        }
         if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim());
       });
+      Object.keys(picked).forEach(function (k) { lines.push(k + ': ' + picked[k].join(', ')); });
       var text = form.dataset.subject + '\n\n' + lines.join('\n');
       var box = form.querySelector('.sent');
       var email = form.dataset.email;
