@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>信息核查工具｜Great Guide AI</title>
+<title>侧向阅读：信息核查｜Great Guide AI</title>
 <meta name="description" content="核查网上的说法和 AI 给的答案：把内容拆成事实、结论和价值判断，逐条查来源、查推理，给出可以相信到什么程度。">
-<meta property="og:title" content="信息核查工具｜Great Guide AI">
+<meta property="og:title" content="侧向阅读：信息核查｜Great Guide AI">
 <meta property="og:description" content="核查网上的说法和 AI 给的答案：把内容拆成事实、结论和价值判断，逐条查来源、查推理，给出可以相信到什么程度。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Great Guide AI">
@@ -28,13 +28,15 @@
 <nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
 </div></header>
 <main>
-<section class="phead"><div class="wrap"><h1>信息核查工具</h1><p class="sub">AI 说得很流利，不代表说得对。先查来源，再谈对错。</p></div></section>
+<section class="phead"><div class="wrap"><h1>侧向阅读：信息核查</h1><p class="sub">AI 说得很流利，不代表说得对。先查来源，再谈对错。</p></div></section>
 <section class="section"><div class="wrap">
+<div class="toolbar"><button type="button" class="sharebtn" id="st-share" data-msg="周末花 10 分钟试试“侧向阅读：信息核查”这个工具，做完把结果发我看看。https://greatguideai.com/tool-check.html" data-copied="已复制，粘贴到微信发给孩子"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7.500h16V12M12 15V3.500M7.500 8L12 3.500 16.500 8"/></svg><span>发给孩子试试</span></button></div>
 <div class="tool" id="study-tool">
 <h2 class="stephead">第 1 步：选一个场景</h2>
 <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="claim" aria-selected="true">核查一个说法</button><button type="button" class="tab" role="tab" data-scene="ai" aria-selected="false">核查 AI 给的答案</button></div>
-<p class="rule"><b>规矩</b><span id="st-rule"></span></p>
+<p class="rule"><b>用好它的前提</b><span id="st-rule"></span></p>
 <h2 class="stephead">第 2 步：填写内容</h2>
+<p class="exline"><button type="button" class="exbtn" id="st-ex">填入一个示例</button><span>不知道怎么填？先看一个中学生的例子。</span></p>
 <form class="toolform" id="st-form" novalidate>
 <label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
 <div id="st-fields"></div>
@@ -44,16 +46,17 @@
 <h2 class="stephead">第 3 步：复制提示词，贴进你常用的 AI</h2>
 <div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
 <div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
-<p class="after" id="st-after" hidden>想让老师带着把这一步做完？ <a href="courses.html">了解两门项目课</a><span aria-hidden="true"> · </span><a href="book.html">预约免费咨询</a></p>
+<p class="after" id="st-after" hidden>想把这种用法练成习惯？《让父母做你的第一个用户》用 8 周带着练。 <a href="courses.html#parents">了解这门课</a></p>
 <p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。不要填真实姓名、学校和住址。</p>
 </div>
-<script type="application/json" id="st-data">{"scenes": [{"id": "claim", "name": "核查一个说法", "rule": "先查来源，再谈对错。", "fields": [["claim", "要核查的说法", "粘贴观点、结论或数据", "textarea", true], ["where", "在哪里看到的", "例如：一条短视频、同学转发的文章", "text", true]], "tpl": "我是一名{grade}学生。我要核查的说法是：{claim}。我是在这里看到的：{where}。\n请先把它拆成：1. 可以被外部验证的事实；2. 从事实推出的结论；3. 其中包含的价值判断。\n对于事实部分，请联网核查来源、样本、时间和完整上下文，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误。每一条都给出来源和日期。\n在假设相关事实成立的情况下，继续检查：1. 这些事实能否推出当前结论；2. 是否藏着未经验证的假设；3. 是否混淆了相关性和因果关系；4. 是否遗漏了其他解释或关键信息；5. 结论在什么条件下成立或失效。\n最后请输出：1. 哪些事实可信，哪些需要修正；2. 推理链中最关键的漏洞；3. 补强后的最合理版本；4. 我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}, {"id": "ai", "name": "核查 AI 给的答案", "rule": "流利不等于正确。", "fields": [["question", "我问 AI 的问题", "粘贴你的原问题", "textarea", true], ["answer", "AI 的回答", "粘贴 AI 的原回答", "textarea", true]], "tpl": "我是一名{grade}学生。我问了 AI 这个问题：{question}。它的回答是：{answer}。\n请你当一位严格的事实核查员，逐条检查这份回答：1. 把它拆成一条条可以验证的事实陈述；2. 联网核查每一条，给出来源和日期，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误；3. 特别检查其中引用的论文、数据、人名和链接是否真实存在；4. 指出回答里推理不成立的地方；5. 给出修正后的版本，并说明我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}], "need": "请先填写：", "grade": "年级"}</script>
+<script type="application/json" id="st-data">{"scenes": [{"id": "claim", "name": "核查一个说法", "rule": "先查来源，再谈对错。", "fields": [["claim", "要核查的说法", "粘贴观点、结论或数据", "textarea", true], ["where", "在哪里看到的", "例如：一条短视频、同学转发的文章", "text", true]], "tpl": "我是一名{grade}学生。我要核查的说法是：{claim}。我是在这里看到的：{where}。\n请先把它拆成：1. 可以被外部验证的事实；2. 从事实推出的结论；3. 其中包含的价值判断。\n对于事实部分，请联网核查来源、样本、时间和完整上下文，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误。每一条都给出来源和日期。\n在假设相关事实成立的情况下，继续检查：1. 这些事实能否推出当前结论；2. 是否藏着未经验证的假设；3. 是否混淆了相关性和因果关系；4. 是否遗漏了其他解释或关键信息；5. 结论在什么条件下成立或失效。\n最后请输出：1. 哪些事实可信，哪些需要修正；2. 推理链中最关键的漏洞；3. 补强后的最合理版本；4. 我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}, {"id": "ai", "name": "核查 AI 给的答案", "rule": "流利不等于正确。", "fields": [["question", "我问 AI 的问题", "粘贴你的原问题", "textarea", true], ["answer", "AI 的回答", "粘贴 AI 的原回答", "textarea", true]], "tpl": "我是一名{grade}学生。我问了 AI 这个问题：{question}。它的回答是：{answer}。\n请你当一位严格的事实核查员，逐条检查这份回答：1. 把它拆成一条条可以验证的事实陈述；2. 联网核查每一条，给出来源和日期，并标记为：已证实；基本成立，但需要收窄；存在争议；证据不足；明显错误；3. 特别检查其中引用的论文、数据、人名和链接是否真实存在；4. 指出回答里推理不成立的地方；5. 给出修正后的版本，并说明我目前可以相信到什么程度。\n无法联网时，请明确告诉我哪些内容需要我自己去查，以及去哪里查。"}], "need": "请先填写：", "grade": "年级", "ex": {"claim": {"grade": "十年级", "claim": "每天要喝够 8 杯水才健康。", "where": "短视频平台上一位健康博主的视频"}, "ai": {"grade": "十年级", "question": "光合作用的暗反应需要光吗？", "answer": "不需要。暗反应完全不依赖光，在黑暗中也能长时间进行。"}}}</script>
 </div></section>
-<section class="section tint"><div class="wrap cols2">
+<section class="section tint method"><div class="wrap cols2"><div><h2>背后的方法：侧向阅读</h2><div class="prose" style="margin-top:16px"><p>“侧向阅读”（Lateral Reading）来自斯坦福大学历史教育研究组 Sam Wineburg 和 Sarah McGrew 2017 年的研究。他们发现，专业的事实核查员遇到陌生信息时，会马上离开原页面，打开新标签页，先查这个来源是谁、别处怎么说。</p><p>这个工具把一个说法拆成事实、推断和价值判断，事实部分逐条找来源和日期。核查 AI 给的答案，走的是同一个流程。</p></div></div><figure class="dg"><svg viewBox="0 0 440 300" role="img" aria-label="你看到的说法: 这个来源是谁 / 别处怎么说 / 原始出处在哪" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2438f5"/></marker></defs><line x1="142" y1="150" x2="218" y2="50" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/><line x1="142" y1="150" x2="218" y2="150" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/><line x1="142" y1="150" x2="218" y2="250" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/><rect x="14" y="121" width="128" height="58" rx="10" fill="#e4ff57" stroke="#14151a" stroke-width="1.5"/><text x="78" y="150.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">你看到的说法</text><rect x="222" y="21" width="208" height="58" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="326" y="50.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">这个来源是谁</text><rect x="222" y="121" width="208" height="58" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="326" y="150.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">别处怎么说</text><rect x="222" y="221" width="208" height="58" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="326" y="250.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">原始出处在哪</text></svg></figure></div></section>
+<section class="section"><div class="wrap cols2">
 <div><h2>这个工具练什么</h2><dl class="edu"><dt>对应的场景</dt><dd>写报告之前核对资料、看到社交媒体上的说法、AI 给了答案但你拿不准。</dd><dt>练的能力</dt><dd>判断 AI 的好处、风险和影响，这是美国教育部 AI 素养定义里的一项。</dd></dl></div>
 <div><h2>用的时候留心三件事</h2><ol class="steps prose"><li>用能联网的 AI 来核查。不能联网的 AI 只能凭记忆回答，核查结果不可靠。</li><li>核查的 AI 自己也会出错。它给的每一个来源，点开原文看一眼。</li><li>核查不了的内容，就标成“没查到”，不要写进作业当成事实。</li></ol></div>
 </div></section>
-<section class="section"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="tools.html">查看全部工具</a></div></div></section>
+<section class="section tint"><div class="wrap"><div class="btns"><a class="btn btn-dark" href="tools.html">查看全部工具</a></div></div></section>
 <section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约一次免费的 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约免费咨询</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">

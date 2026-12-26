@@ -134,7 +134,44 @@
     });
 
     copyBtn.addEventListener('click', function () { if (result) copyText(result, copyBtn, copyBtn.dataset.copied); });
+
+    // "Fill in an example": one worked example per scene, then generate straight away.
+    var exBtn = document.getElementById('st-ex');
+    if (exBtn && data.ex) {
+      exBtn.addEventListener('click', function () {
+        var ex = data.ex[current.id];
+        if (!ex) return;
+        grade.value = ex.grade || '';
+        fieldsBox.querySelectorAll('input[type="text"],textarea').forEach(function (el) { el.value = ex[el.dataset.key] || ''; });
+        var box = document.getElementById('st-confirm');
+        if (box) box.checked = true;
+        if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+    }
     select(data.scenes[0].id);
+  })();
+
+  // Tool pages: copy a ready-to-send message with the page link.
+  var shareBtn = document.getElementById('st-share');
+  if (shareBtn) shareBtn.addEventListener('click', function () { copyText(shareBtn.dataset.msg, shareBtn.querySelector('span'), shareBtn.dataset.copied); });
+
+  // Tools index: pick what bothers you most, get one tool.
+  (function () {
+    var box = document.getElementById('pick-data');
+    if (!box) return;
+    var picks = JSON.parse(box.textContent), out = document.getElementById('pick-out');
+    var chips = document.querySelectorAll('#pick-tabs .tab');
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function () {
+        var p = picks[c.dataset.pickTool];
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); });
+        document.getElementById('pick-name').textContent = p.name;
+        document.getElementById('pick-text').textContent = p.text;
+        document.getElementById('pick-go').href = p.href;
+        out.hidden = false;
+      });
+    });
   })();
 
   // Course page: a course's own button preselects that course in the inquiry form.

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 学习提示词生成器｜Great Guide AI</title>
+<title>必要难度：日常学习｜Great Guide AI</title>
 <meta name="description" content="选一个学习场景，填上年级和题目，生成一段让 AI 当辅导老师、不直接给答案的提示词。免费，内容只在你的浏览器里生成。">
-<meta property="og:title" content="AI 学习提示词生成器｜Great Guide AI">
+<meta property="og:title" content="必要难度：日常学习｜Great Guide AI">
 <meta property="og:description" content="选一个学习场景，填上年级和题目，生成一段让 AI 当辅导老师、不直接给答案的提示词。免费，内容只在你的浏览器里生成。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Great Guide AI">
@@ -28,13 +28,15 @@
 <nav class="nav" aria-label="主导航"><a href="courses.html">课程</a><a href="tools.html" aria-current="page">免费工具</a><a href="articles.html">文章</a><a href="philosophy.html">教育理念</a><a href="about.html">团队</a><a href="book.html" class="navcta">预约咨询</a></nav>
 </div></header>
 <main>
-<section class="phead"><div class="wrap"><h1>AI 学习提示词生成器</h1><p class="sub">把“直接要答案”换成“让 AI 当辅导老师”。选场景，填空，复制，贴进你常用的 AI。</p></div></section>
+<section class="phead"><div class="wrap"><h1>必要难度：日常学习</h1><p class="sub">把“直接要答案”换成“让 AI 当辅导老师”。选场景，填空，复制，贴进你常用的 AI。</p></div></section>
 <section class="section"><div class="wrap">
+<div class="toolbar"><button type="button" class="sharebtn" id="st-share" data-msg="周末花 10 分钟试试“必要难度：日常学习”这个工具，做完把结果发我看看。https://greatguideai.com/tool-study.html" data-copied="已复制，粘贴到微信发给孩子"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7.500h16V12M12 15V3.500M7.500 8L12 3.500 16.500 8"/></svg><span>发给孩子试试</span></button></div>
 <div class="tool" id="study-tool">
 <h2 class="stephead">第 1 步：选一个场景</h2>
 <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-scene="stuck" aria-selected="true">写作业卡住了</button><button type="button" class="tab" role="tab" data-scene="quiz" aria-selected="false">学完一节，让 AI 考我</button><button type="button" class="tab" role="tab" data-scene="teach" aria-selected="false">学完一节，我讲给 AI 听</button><button type="button" class="tab" role="tab" data-scene="essay" aria-selected="false">作文初稿写完了</button></div>
-<p class="rule"><b>规矩</b><span id="st-rule"></span></p>
+<p class="rule"><b>用好它的前提</b><span id="st-rule"></span></p>
 <h2 class="stephead">第 2 步：填写内容</h2>
+<p class="exline"><button type="button" class="exbtn" id="st-ex">填入一个示例</button><span>不知道怎么填？先看一个中学生的例子。</span></p>
 <form class="toolform" id="st-form" novalidate>
 <label for="st-grade">年级<input id="st-grade" type="text" placeholder="例如：九年级" autocomplete="off"></label>
 <div id="st-fields"></div>
@@ -44,12 +46,13 @@
 <h2 class="stephead">第 3 步：复制提示词，贴进你常用的 AI</h2>
 <div class="out" id="st-out" aria-live="polite"><p class="empty">填写上面的内容后，提示词出现在这里。</p></div>
 <div class="btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="st-copy" data-copied="已复制" disabled>复制提示词</button></div>
-<p class="after" id="st-after" hidden>想让老师带着把这一步做完？ <a href="courses.html">了解两门项目课</a><span aria-hidden="true"> · </span><a href="book.html">预约免费咨询</a></p>
+<p class="after" id="st-after" hidden>想把这种用法练成习惯？《让父母做你的第一个用户》用 8 周带着练。 <a href="courses.html#parents">了解这门课</a></p>
 <p class="formnote" style="margin-top:14px">内容只在你的浏览器里生成，不会上传到任何地方。</p>
 </div>
-<script type="application/json" id="st-data">{"scenes": [{"id": "stuck", "name": "写作业卡住了", "rule": "自己先在草稿纸上动笔试过，再打开 AI。", "fields": [["problem", "题目", "把题目贴在这里", "textarea", true], ["attempt", "我自己的尝试", "写下你已经想到哪一步，或者卡在哪里", "textarea", true]], "tpl": "我现在是一名{grade}学生，正在做这道题：{problem}。我自己已经试着想到了这一步：{attempt}。请你当我的辅导老师，不要直接给我答案或完整解题步骤。每次只问我一个引导性的问题，或者只给我下一步的小提示，让我自己把答案推出来。等我做出来以后，请让我用自己的话把原理复述一遍，你再检查我是不是真懂了。"}, {"id": "quiz", "name": "学完一节，让 AI 考我", "rule": "合上书再答。答不上来的那道题，对应的知识点才是真正没学会的。", "fields": [["chapter", "刚学完的章节或知识点", "例如：一元二次方程的求根公式", "input", true]], "tpl": "我现在是一名{grade}学生，刚刚学完了{chapter}。请根据这部分内容出 5 道简答题或填空题考我，先不要给答案。我会合上书自己作答，全部答完以后你再逐题批改，并告诉我哪几个知识点我还没有掌握。"}, {"id": "teach", "name": "学完一节，我讲给 AI 听", "rule": "用自己的话讲，不照着课本念。", "fields": [["chapter", "刚学完的章节或例题", "例如：牛顿第二定律，课本例题 3", "input", true]], "tpl": "我现在是一名{grade}学生，刚刚学完了{chapter}。请你扮演一个还没听懂这个概念的同班同学，我会用自己的话一步步讲给你听，请你专门挑刺，指出我哪一步没讲通并追问我“为什么”；等我讲清楚之后，再根据这个知识点出 3 道需要动脑的简答题考我（先不要给答案），等我合上书答完你再批改。"}, {"id": "essay", "name": "作文初稿写完了", "rule": "第一个字和第一版初稿，必须自己写出来。", "fields": [["draft", "我自己写的初稿", "把初稿贴在这里", "textarea", true], ["rubric", "老师的评分标准", "把评分标准贴在这里", "textarea", true]], "confirm": "这份初稿是我自己写的", "tpl": "我现在是一名{grade}学生。这是我自己写的作文初稿：\n{draft}\n\n这是老师的评分标准：\n{rubric}\n\n请对照评分标准，帮我挑出文章里论点、论据或逻辑衔接上最薄弱的 3 个问题，用提问的方式引导我怎么改，但不要直接替我改写任何一句话。"}], "need": "请先填写：", "grade": "年级"}</script>
+<script type="application/json" id="st-data">{"scenes": [{"id": "stuck", "name": "写作业卡住了", "rule": "自己先在草稿纸上动笔试过，再打开 AI。", "fields": [["problem", "题目", "把题目贴在这里", "textarea", true], ["attempt", "我自己的尝试", "写下你已经想到哪一步，或者卡在哪里", "textarea", true]], "tpl": "我现在是一名{grade}学生，正在做这道题：{problem}。我自己已经试着想到了这一步：{attempt}。请你当我的辅导老师，不要直接给我答案或完整解题步骤。每次只问我一个引导性的问题，或者只给我下一步的小提示，让我自己把答案推出来。等我做出来以后，请让我用自己的话把原理复述一遍，你再检查我是不是真懂了。"}, {"id": "quiz", "name": "学完一节，让 AI 考我", "rule": "合上书再答。答不上来的那道题，对应的知识点才是真正没学会的。", "fields": [["chapter", "刚学完的章节或知识点", "例如：一元二次方程的求根公式", "input", true]], "tpl": "我现在是一名{grade}学生，刚刚学完了{chapter}。请根据这部分内容出 5 道简答题或填空题考我，先不要给答案。我会合上书自己作答，全部答完以后你再逐题批改，并告诉我哪几个知识点我还没有掌握。"}, {"id": "teach", "name": "学完一节，我讲给 AI 听", "rule": "用自己的话讲，不照着课本念。", "fields": [["chapter", "刚学完的章节或例题", "例如：牛顿第二定律，课本例题 3", "input", true]], "tpl": "我现在是一名{grade}学生，刚刚学完了{chapter}。请你扮演一个还没听懂这个概念的同班同学，我会用自己的话一步步讲给你听，请你专门挑刺，指出我哪一步没讲通并追问我“为什么”；等我讲清楚之后，再根据这个知识点出 3 道需要动脑的简答题考我（先不要给答案），等我合上书答完你再批改。"}, {"id": "essay", "name": "作文初稿写完了", "rule": "第一个字和第一版初稿，必须自己写出来。", "fields": [["draft", "我自己写的初稿", "把初稿贴在这里", "textarea", true], ["rubric", "老师的评分标准", "把评分标准贴在这里", "textarea", true]], "confirm": "这份初稿是我自己写的", "tpl": "我现在是一名{grade}学生。这是我自己写的作文初稿：\n{draft}\n\n这是老师的评分标准：\n{rubric}\n\n请对照评分标准，帮我挑出文章里论点、论据或逻辑衔接上最薄弱的 3 个问题，用提问的方式引导我怎么改，但不要直接替我改写任何一句话。"}], "need": "请先填写：", "grade": "年级", "ex": {"stuck": {"grade": "九年级", "problem": "解方程 x²−5x+6=0", "attempt": "我试了因式分解，找不到相加等于 −5 的两个数。"}, "quiz": {"grade": "九年级", "chapter": "生物：光合作用的光反应和暗反应"}, "teach": {"grade": "九年级", "chapter": "物理：牛顿第二定律，以及课本上那道斜面例题"}, "essay": {"grade": "十年级", "draft": "《杀死一只知更鸟》读后感：我认为阿蒂克斯是一个勇敢的人。他明知道这场官司会输，还是为汤姆辩护。我觉得勇敢就是在知道会输的时候，仍然去做对的事。小说里还有一个勇敢的人是杜博斯太太，她在去世前戒掉了吗啡。", "rubric": "论点明确 30%，证据与引用 40%，结构 20%，语言 10%"}}}</script>
 </div></section>
-<section class="section tint"><div class="wrap"><h2>用的时候留心三件事</h2><ol class="steps prose"><li>AI 会一本正经地编造事实和引用。拿到讲解之后，对照课本核对一遍。</li><li>聊上几轮之后，AI 有时会忘了“不给答案”的指令，顺嘴把答案说出来。发现了就提醒它，或者把提示词重新贴一次。</li><li>最后一步脱离 AI：合上电脑，自己独立再做一遍、测一遍。</li></ol><p class="formnote" style="margin-top:22px">这四段提示词的方法出自文章 《<a href="articles/how-to-learn-with-ai.html">应该怎么用 AI 学习？</a>》</p></div></section>
+<section class="section tint method"><div class="wrap cols2"><div><h2>背后的方法：必要难度</h2><div class="prose" style="margin-top:16px"><p>“必要难度”（Desirable Difficulties）由加州大学洛杉矶分校的心理学家 Robert Bjork 在 1994 年提出：先自己回想、先自己试，这些做法让学习当下更费劲，学到的东西却记得更久、用得更活。</p><p>这个工具的四个场景都按这一条设计。AI 只给提示，不给答案；你先答，AI 再评；你来讲，AI 挑漏洞。费劲的那一步留给你自己。</p></div></div><figure class="dg"><svg viewBox="0 0 440 296" role="img" aria-label="自己先试 → 卡住了，只要一个提示 → 自己把题做完 → 讲给 AI 听" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2438f5"/></marker></defs><rect x="10" y="225" width="170" height="50" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="95" y="250.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">自己先试</text><rect x="90" y="157" width="170" height="50" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="175" y="182.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="#14151a">卡住了，只要一个提示</text><rect x="180" y="89" width="170" height="50" rx="10" fill="#fff" stroke="#c9cede" stroke-width="1.5"/><text x="265" y="114.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">自己把题做完</text><rect x="260" y="21" width="170" height="50" rx="10" fill="#e4ff57" stroke="#14151a" stroke-width="1.5"/><text x="345" y="46.0" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="600" fill="#14151a">讲给 AI 听</text><line x1="135" y1="225" x2="135" y2="209" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/><line x1="220" y1="157" x2="220" y2="141" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/><line x1="305" y1="89" x2="305" y2="73" stroke="#2438f5" stroke-width="2" marker-end="url(#ah)"/></svg></figure></div></section>
+<section class="section"><div class="wrap"><h2>用的时候留心三件事</h2><ol class="steps prose"><li>AI 会一本正经地编造事实和引用。拿到讲解之后，对照课本核对一遍。</li><li>聊上几轮之后，AI 有时会忘了“不给答案”的指令，顺嘴把答案说出来。发现了就提醒它，或者把提示词重新贴一次。</li><li>最后一步脱离 AI：合上电脑，自己独立再做一遍、测一遍。</li></ol><p class="formnote" style="margin-top:22px">这四段提示词的方法出自文章 《<a href="articles/how-to-learn-with-ai.html">应该怎么用 AI 学习？</a>》</p></div></section>
 <section class="band"><div class="wrap"><h2>想聊聊你家孩子的情况？</h2><p>预约一次免费的 15 分钟通话，聊孩子现在怎么用 AI、下一步做什么。</p><div class="btns"><a class="btn btn-primary" href="book.html">预约免费咨询</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
