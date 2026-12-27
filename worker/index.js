@@ -4,7 +4,8 @@
 
 const ORIGINS = ["https://greatguideai.com", "https://www.greatguideai.com"];
 const MODEL = "claude-haiku-5-5";
-const MAX_TOKENS = 1500;         // per reply
+const MAX_TOKENS = 3000;         // per reply; includes the model's thinking, which is on by default
+const EFFORT = "low";            // keeps thinking short for a coaching chat
 const MAX_USER_TURNS = 12;       // per conversation
 const MAX_MSG_CHARS = 6000;      // per message
 const MAX_TOTAL_CHARS = 40000;   // whole conversation sent in one request
@@ -120,7 +121,7 @@ export default {
     const upstream = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: env.MODEL || MODEL, max_tokens: MAX_TOKENS, stream: true,
+      body: JSON.stringify({ model: env.MODEL || MODEL, max_tokens: MAX_TOKENS, stream: true, output_config: { effort: env.EFFORT || EFFORT },
         system: systemPrompt(body.tool, body.lang), messages: body.messages.map((x) => ({ role: x.role, content: x.content })) }),
     });
     if (!upstream.ok) {
