@@ -87,7 +87,7 @@
 
     function sceneById(id) { return data.scenes.filter(function (s) { return s.id === id; })[0]; }
 
-    function reset() { result = ''; out.innerHTML = emptyHtml; copyBtn.disabled = true; need.textContent = ''; if (afterEl) afterEl.hidden = true; }
+    function reset() { result = ''; out.innerHTML = emptyHtml; copyBtn.disabled = true; need.textContent = ''; if (afterEl) afterEl.hidden = true; if (window.ggAi) window.ggAi.hide(); }
 
     function select(id) {
       current = sceneById(id);
@@ -129,11 +129,79 @@
       need.textContent = '';
       result = current.tpl.replace(/\{(\w+)\}/g, function (m, k) { return values[k] !== undefined ? values[k] : m; });
       out.textContent = result;
-      copyBtn.disabled = false; if (afterEl) afterEl.hidden = false;
+      copyBtn.disabled = false; if (afterEl) afterEl.hidden = false; if (window.ggAi) window.ggAi.show();
       out.scrollIntoView({ block: 'nearest' });
     });
 
     copyBtn.addEventListener('click', function () { if (result) copyText(result, copyBtn, copyBtn.dataset.copied); });
+
+    // On-site AI chat (only when the page carries an endpoint). Free runs live in this browser; the server holds the real caps.
+    var ai = data.ai, aiBox = document.getElementById('ai-box');
+    if (ai && aiBox) {
+      var S = ai.s, startBtn = document.getElementById('ai-start'), leftEl = document.getElementById('ai-left'), log = document.getElementById('ai-log');
+      var aiForm = document.getElementById('ai-form'), aiInput = document.getElementById('ai-input'), aiSend = document.getElementById('ai-send');
+      var emptyBox = document.getElementById('ai-empty'), errEl = document.getElementById('ai-err');
+      var msgs = [], busy = false;
+      var showLeft = function () { var n = window.ggCredits.get(ai.free); leftEl.textContent = S.left.replace('{n}', n); return n; };
+      // The model is asked for plain text; it still bolds a phrase now and then, so **x** is the one bit of markdown shown.
+      var rich = function (el, text) {
+        var esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        el.innerHTML = esc.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      };
+      var bubble = function (who, text) {
+        var d = document.createElement('div'); d.className = 'ai-msg ' + who;
+        var b = document.createElement('b'); b.textContent = who === 'user' ? S.you : S.ai;
+        var p = document.createElement('p'); p.textContent = text;
+        d.appendChild(b); d.appendChild(p); log.appendChild(d); return p;
+      };
+      var resetAi = function () { msgs = []; log.textContent = ''; aiForm.hidden = true; emptyBox.hidden = true; errEl.textContent = ''; startBtn.hidden = false; showLeft(); };
+      var fail = function (code) { errEl.textContent = (code === 'daily_limit' || code === 'site_limit') ? S.e_daily : S.e_down; busy = false; aiSend.disabled = false; startBtn.disabled = false; };
+      var send = function (text, isStart) {
+        if (busy) return; busy = true; errEl.textContent = ''; aiSend.disabled = true; startBtn.disabled = true;
+        msgs.push({ role: 'user', content: text });
+        var mine = isStart ? null : bubble('user', text);
+        var p = bubble('assistant', S.thinking), got = '';
+        fetch(ai.endpoint + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tool: ai.tool, lang: ai.lang, messages: msgs }) })
+          .then(function (res) {
+            if (!res.ok || !res.body) return res.json().then(function (j) { throw new Error(j.error || 'upstream'); }, function () { throw new Error('upstream'); });
+            if (isStart) { window.ggCredits.add(-1, ai.free); showLeft(); startBtn.hidden = true; }
+            var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
+            var pump = function () {
+              return reader.read().then(function (r) {
+                if (r.done) return;
+                buf += dec.decode(r.value, { stream: true });
+                var parts = buf.split('\n\n'); buf = parts.pop();
+                parts.forEach(function (ev) {
+                  ev.split('\n').forEach(function (line) {
+                    if (line.indexOf('data:') !== 0) return;
+                    try {
+                      var j = JSON.parse(line.slice(5));
+                      if (j.type === 'content_block_delta' && j.delta && j.delta.text) { got += j.delta.text; rich(p, got); }
+                    } catch (e) {}
+                  });
+                });
+                return pump();
+              });
+            };
+            return pump();
+          })
+          .then(function () {
+            if (!got) throw new Error('upstream');
+            msgs.push({ role: 'assistant', content: got }); busy = false; aiSend.disabled = false; startBtn.disabled = false;
+            if ((msgs.length + 1) / 2 > 12) { aiForm.hidden = true; errEl.textContent = S.limit; } else { aiForm.hidden = false; aiInput.focus(); }
+          })
+          .catch(function (e) { p.parentNode.remove(); msgs.pop(); if (mine) { mine.parentNode.remove(); aiInput.value = text; } fail(e.message); });
+      };
+      startBtn.addEventListener('click', function () {
+        if (!result) return;
+        if (showLeft() <= 0) { emptyBox.hidden = false; return; }
+        send(result, true);
+      });
+      aiForm.addEventListener('submit', function (e) { e.preventDefault(); var t = aiInput.value.trim(); if (!t) return; aiInput.value = ''; send(t, false); });
+      aiInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); aiForm.requestSubmit(); } });
+      document.addEventListener('gg-credits', function () { if (showLeft() > 0) emptyBox.hidden = true; });
+      window.ggAi = { show: function () { aiBox.hidden = false; resetAi(); }, hide: function () { aiBox.hidden = true; } };
+    }
 
     // "Fill in an example": one worked example per scene, then generate straight away.
     var exBtn = document.getElementById('st-ex');
@@ -151,9 +219,26 @@
     select(data.scenes[0].id);
   })();
 
+  // Free on-site AI runs, kept in this browser. Tasks add runs: share (+1 a day), booking request (+5 once).
+  window.ggCredits = (function () {
+    var KEY = 'ggai_credits';
+    function read(free) { try { var c = JSON.parse(localStorage.getItem(KEY)); if (c && typeof c.n === 'number') return c; } catch (e) {} return { n: free == null ? 5 : free, done: {} }; }
+    function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} document.dispatchEvent(new Event('gg-credits')); }
+    return {
+      get: function (free) { return read(free).n; },
+      add: function (d, free) { var c = read(free); c.n = Math.max(0, c.n + d); write(c); },
+      earn: function (task, d, daily) {
+        var c = read(), stamp = daily ? new Date().toISOString().slice(0, 10) : 'once';
+        c.done = c.done || {};
+        if (c.done[task] === stamp) return false;
+        c.done[task] = stamp; c.n += d; write(c); return true;
+      }
+    };
+  })();
+
   // Tool pages: copy a ready-to-send message with the page link.
   var shareBtn = document.getElementById('st-share');
-  if (shareBtn) shareBtn.addEventListener('click', function () { copyText(shareBtn.dataset.msg, shareBtn.querySelector('span'), shareBtn.dataset.copied); });
+  if (shareBtn) shareBtn.addEventListener('click', function () { copyText(shareBtn.dataset.msg, shareBtn.querySelector('span'), shareBtn.dataset.copied); window.ggCredits.earn('share', 1, true); });
 
   // Tools index: pick what bothers you most, get one tool.
   (function () {
@@ -197,6 +282,7 @@
       });
       Object.keys(picked).forEach(function (k) { lines.push(k + ': ' + picked[k].join(', ')); });
       var text = form.dataset.subject + '\n\n' + lines.join('\n');
+      if (form.id === 'book-form' && window.ggCredits) window.ggCredits.earn('book', 5, false);
       var box = form.querySelector('.sent');
       var email = form.dataset.email;
 
