@@ -4,7 +4,7 @@
 
 const ORIGINS = ["https://greatguideai.com", "https://www.greatguideai.com"];
 const MODEL = "claude-haiku-5-5";
-const MAX_TOKENS = 900;          // per reply
+const MAX_TOKENS = 1500;         // per reply
 const MAX_USER_TURNS = 12;       // per conversation
 const MAX_MSG_CHARS = 6000;      // per message
 const MAX_TOTAL_CHARS = 40000;   // whole conversation sent in one request
