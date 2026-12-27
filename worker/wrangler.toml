@@ -1,0 +1,8 @@
+name = "ggai-chat"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# After creating the KV namespace in the Cloudflare dashboard, put its id here.
+# [[kv_namespaces]]
+# binding = "LIMITS"
+# id = ""
